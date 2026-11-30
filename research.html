@@ -28,7 +28,7 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="about.html">About</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="tools.html">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-tools">
       <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
@@ -66,86 +66,185 @@
 
 <section class="section alt" id="figures">
   <div class="wrap">
-    <div class="section-head"><div><span class="overline">Selected figures</span><h2>Architectures and control frameworks</h2>
-    <p>Original figures from my open-access journal articles, reproduced unaltered with full attribution. Select a figure to enlarge it.</p></div></div>
-    <div class="fig-grid">
-      <figure class="figure wide">
-  <button class="fig-img" type="button" aria-label="Enlarge figure: Design-oriented digital twin for hybrid AC/DC grid optimisation"><img src="assets/figures/access-2026-fig2-digital-twin-framework.webp" width="1800" height="712" loading="lazy" decoding="async" alt="Block diagram: CIGRE LV benchmark AC-side data and proposed DC subgrid data feed a PyDAE digital twin; HHO and PSO optimisers in a Python environment run online simulations against the twin; the optimal VSC setpoints are saved and configured as fixed values in decentralised controllers for eight VSCs, then verified offline across load scenarios."></button>
-  <figcaption><b>Design-oriented digital twin for hybrid AC/DC grid optimisation</b>The digital twin (PyDAE) is coupled with HHO and PSO optimisers; optimal VSC setpoints are stored and deployed as fixed values for decentralised operation, then validated offline across load scenarios.<span class="src">Fig. 2 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
+    <div class="section-head"><div><span class="overline">Figures &amp; results explorer</span><h2>Inside the four journal studies</h2>
+    <p>Original figures from my open-access journal articles, reproduced unaltered with full attribution and licence. Choose a study, then select any figure to enlarge it.</p></div></div>
+
+    <div class="tabs fig-explorer" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Journal studies">
+        <button role="tab" id="ft-topo" aria-controls="fig-topologies" aria-selected="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-grid"></use></svg><span>Hybrid topologies · Eng</span></button>
+        <button role="tab" id="ft-dt" aria-controls="fig-digital-twin" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-twin"></use></svg><span>Digital twin · IEEE Access</span></button>
+        <button role="tab" id="ft-ann" aria-controls="fig-ann-hho" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-brain"></use></svg><span>ANN–HHO · EPSR</span></button>
+        <button role="tab" id="ft-ofo" aria-controls="fig-ofo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-loop"></use></svg><span>Online feedback optimisation · RIE</span></button>
+      </div>
+
+      <!-- ===== Eng 2026 ===== -->
+      <div class="tabpanel" role="tabpanel" id="fig-topologies" aria-labelledby="ft-topo">
+        <p class="lead-in">How should DC be added to an existing low-voltage network? The <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">Eng (2026)</a> study proposes three hybrid AC/DC versions of the CIGRE European LV benchmark, from minimal to fully hybrid, and compares them under 24-hour loading with droop-controlled VSCs.</p>
+        <div class="tabs topo" data-tabs>
+          <div class="tablist small" role="tablist" aria-label="Network topology">
+            <button role="tab" id="tt-0" aria-controls="topo-0" aria-selected="false" tabindex="-1">Original benchmark</button>
+            <button role="tab" id="tt-1" aria-controls="topo-1" aria-selected="true">Topology-1</button>
+            <button role="tab" id="tt-2" aria-controls="topo-2" aria-selected="false" tabindex="-1">Topology-2</button>
+            <button role="tab" id="tt-3" aria-controls="topo-3" aria-selected="false" tabindex="-1">Topology-3</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="topo-0" aria-labelledby="tt-0" hidden>
+            <div class="topo-body"><figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Original CIGRE European LV benchmark"><img src="assets/figures/eng-2026-fig1-cigre-lv-benchmark.webp" width="1400" height="929" loading="lazy" decoding="async" alt="Single-line diagram of the original CIGRE European low-voltage benchmark: a power station and main bus feeding residential, industrial and commercial AC feeders through 20/0.4 kV transformers."></button>
+  <figcaption><b>Original CIGRE European LV benchmark</b>The reference AC network: residential (R01–R18), industrial (I01–I02) and commercial (C01–C20) feeders at 400 V.<span class="src">Fig. 1 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
 </figure>
-      <figure class="figure">
-  <button class="fig-img" type="button" aria-label="Enlarge figure: Hybrid AC/DC CIGRE low-voltage network"><img src="assets/figures/access-2026-fig1-hybrid-cigre-lv.webp" width="1800" height="1218" loading="lazy" decoding="async" alt="Single-line diagram of the hybrid AC/DC CIGRE European LV benchmark: residential, industrial and commercial AC feeders from a power station and main bus, with a DC link and DC buses connected to AC buses through eight voltage-source converters."></button>
-  <figcaption><b>Hybrid AC/DC CIGRE low-voltage network</b>Main block diagram of the hybrid AC/DC CIGRE LV network: an 800 V DC subgrid overlay connected to the residential, industrial and commercial AC feeders through eight VSCs.<span class="src">Fig. 1 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
+              <dl class="topo-facts"><div><dt>Network</dt><dd>400 V, 20/0.4 kV transformers, three feeders, 40 AC buses</dd></div>
+              <div><dt>DC infrastructure</dt><dd>None (reference AC network)</dd></div><div><dt>Role in the study</dt><dd>Baseline from which the three hybrid topologies are derived</dd></div></dl></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="topo-1" aria-labelledby="tt-1">
+            <div class="topo-body"><figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Topology-1 — minimal hybrid configuration"><img src="assets/figures/eng-2026-fig2-topology-1.webp" width="1400" height="945" loading="lazy" decoding="async" alt="Single-line diagram of Topology-1: the CIGRE LV benchmark with a single two-wire DC link joining the ends of the three feeders through VSCs at buses R10, I02 and C09."></button>
+  <figcaption><b>Topology-1 — minimal hybrid configuration</b>A single DC line added at the end of each feeder, interfaced by three VSCs at R10, I02 and C09.<span class="src">Fig. 2 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
 </figure>
-      <figure class="figure">
+              <dl class="topo-facts"><div><dt>DC infrastructure</dt><dd>One DC line linking the feeder ends</dd></div>
+              <div><dt>Converters</dt><dd>3 three-phase VSCs (R10, I02, C09), droop control</dd></div>
+              <div><dt>AC transfer capability</dt><dd>Same as the original network</dd></div>
+              <div><dt>Intended for</dt><dd>Low-cost networks where partial current relief at feeder ends is sufficient</dd></div></dl></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="topo-2" aria-labelledby="tt-2" hidden>
+            <div class="topo-body"><figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Topology-2 — mixed-wiring configuration"><img src="assets/figures/eng-2026-fig3-topology-2.webp" width="1400" height="947" loading="lazy" decoding="async" alt="Single-line diagram of Topology-2: existing four-wire feeders reconfigured so that one phase and neutral carry single-phase AC while the remaining two conductors carry DC, with single-phase VSCs."></button>
+  <figcaption><b>Topology-2 — mixed-wiring configuration</b>Reuses the existing four-wire feeders: one phase and neutral for single-phase AC, the other two conductors for DC, without new cables.<span class="src">Fig. 3 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
+</figure>
+              <dl class="topo-facts"><div><dt>DC infrastructure</dt><dd>Existing four-wire feeders reconfigured: one phase + neutral for single-phase AC, two conductors for DC; no new cables</dd></div>
+              <div><dt>Converters</dt><dd>Single-phase VSCs</dd></div>
+              <div><dt>AC transfer capability</dt><dd>Reduced relative to three-phase operation</dd></div>
+              <div><dt>Intended for</dt><dd>Transitional retrofits serving single-phase residential and DC loads; not for three-phase industrial supply</dd></div></dl></div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="topo-3" aria-labelledby="tt-3" hidden>
+            <div class="topo-body"><figure class="figure">
   <button class="fig-img" type="button" aria-label="Enlarge figure: Fully hybrid AC/DC configuration (Topology-3)"><img src="assets/figures/eng-2026-fig4-topology-3.webp" width="1400" height="947" loading="lazy" decoding="async" alt="Single-line diagram of Topology-3: the CIGRE LV benchmark with residential, industrial and commercial feeders fully coupled through a DC link and multiple VSCs."></button>
   <figcaption><b>Fully hybrid AC/DC configuration (Topology-3)</b>Proposed fully hybrid AC/DC configuration topology for the AC/DC CIGRE LV benchmark.<span class="src">Fig. 4 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
 </figure>
-      <figure class="figure">
+              <dl class="topo-facts"><div><dt>DC infrastructure</dt><dd>Complete DC grid in parallel with the AC feeders</dd></div>
+              <div><dt>Converters</dt><dd>9 three-phase VSCs, droop control</dd></div>
+              <div><dt>AC transfer capability</dt><dd>Fully maintained; the DC grid is an auxiliary subsystem</dd></div>
+              <div><dt>Intended for</dt><dd>Future LV networks with AC overloading and high DC penetration, where controllability may justify higher investment</dd></div></dl></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:26px">Topology comparison</h3>
+        <div class="table-wrap"><table class="compare">
+          <thead><tr><th scope="col">Aspect</th><th scope="col">Topology-1 (minimal)</th><th scope="col">Topology-2 (mixed wiring)</th><th scope="col">Topology-3 (fully hybrid)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DC network</th><td>Single DC line at the feeder ends</td><td>Two conductors of existing four-wire feeders reused for DC</td><td>Full DC grid in parallel with the AC feeders</td></tr>
+            <tr><th scope="row">New cabling</th><td>One DC line</td><td>None</td><td>Complete parallel DC network</td></tr>
+            <tr><th scope="row">VSCs</th><td>3, three-phase (R10, I02, C09)</td><td>Single-phase</td><td>9, three-phase</td></tr>
+            <tr><th scope="row">AC power transfer</th><td>Unchanged</td><td>Reduced</td><td>Unchanged</td></tr>
+            <tr><th scope="row">Best suited to</th><td>Low-cost networks needing localised support</td><td>Transitional retrofits with single-phase and DC loads</td><td>Networks with AC overloading and high DC penetration</td></tr>
+            <tr><th scope="row">Main limitation</th><td>Limited DC integration and voltage support</td><td>Restricted under high or rapidly varying loads</td><td>Highest infrastructure investment</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-caption">Summarised from Kamoona &amp; Mauricio, <i>Eng</i> 2026, Sections 2–3 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a>. Qualitative design characteristics as stated by the authors; see the article for the simulation results.</p>
+        <div class="fig-grid" style="margin-top:22px"><figure class="figure">
   <button class="fig-img" type="button" aria-label="Enlarge figure: Primary-level decentralised droop control of the VSCs"><img src="assets/figures/eng-2026-fig8-droop-control.webp" width="1400" height="849" loading="lazy" decoding="async" alt="Control block diagram of a voltage-source converter: per-phase droop equations generate current references from active power, reactive power and DC voltage, followed by current control with PLL and PWM driving the converter between the DC side and the AC side."></button>
   <figcaption><b>Primary-level decentralised droop control of the VSCs</b>Each VSC derives its references from local measurements through droop characteristics feeding the inner current-control loops (PLL and PWM).<span class="src">Fig. 8 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
+</figure></div>
+      </div>
+
+      <!-- ===== IEEE Access 2026 ===== -->
+      <div class="tabpanel" role="tabpanel" id="fig-digital-twin" aria-labelledby="ft-dt" hidden>
+        <p class="lead-in">The <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">IEEE Access (2026)</a> study builds a design-oriented digital twin of the hybrid CIGRE LV network (800 V DC overlay, eight VSCs). HHO and PSO search for fixed VSC setpoints on the twin under the most demanding scenario, and the setpoints are then validated offline on all four load scenarios.</p>
+        <div class="fig-grid">
+          <figure class="figure wide">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Design-oriented digital twin for hybrid AC/DC grid optimisation"><img src="assets/figures/access-2026-fig2-digital-twin-framework.webp" width="1800" height="712" loading="lazy" decoding="async" alt="Block diagram: CIGRE LV benchmark AC-side data and proposed DC subgrid data feed a PyDAE digital twin; HHO and PSO optimisers in a Python environment run online simulations against the twin; the optimal VSC setpoints are saved and configured as fixed values in decentralised controllers for eight VSCs, then verified offline across load scenarios."></button>
+  <figcaption><b>Design-oriented digital twin for hybrid AC/DC grid optimisation</b>The digital twin (PyDAE) is coupled with HHO and PSO optimisers; optimal VSC setpoints are stored and deployed as fixed values for decentralised operation, then validated offline across load scenarios.<span class="src">Fig. 2 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
 </figure>
-      <figure class="figure">
-  <button class="fig-img" type="button" aria-label="Enlarge figure: Model-free online feedback optimisation architecture"><img src="assets/figures/rie-2026-fig3-ofo-architecture.webp" width="1800" height="1088" loading="lazy" decoding="async" alt="Architecture diagram: measured AC bus voltages, feeder currents and power at the point of interconnection feed an online feedback optimisation block (constraint check, dual-variable updates, gradient computation, projection) which sends active and reactive setpoints to the VSCs of the hybrid AC/DC CIGRE LV network."></button>
-  <figcaption><b>Model-free online feedback optimisation architecture</b>Measurements from the network drive constraint checks, dual-variable updates and projected gradient steps that output VSC active and reactive power setpoints — without an explicit network model.<span class="src">Fig. 3 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+          <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Hybrid AC/DC CIGRE low-voltage network"><img src="assets/figures/access-2026-fig1-hybrid-cigre-lv.webp" width="1800" height="1218" loading="lazy" decoding="async" alt="Single-line diagram of the hybrid AC/DC CIGRE European LV benchmark: residential, industrial and commercial AC feeders from a power station and main bus, with a DC link and DC buses connected to AC buses through eight voltage-source converters."></button>
+  <figcaption><b>Hybrid AC/DC CIGRE low-voltage network</b>Main block diagram of the hybrid AC/DC CIGRE LV network: an 800 V DC subgrid overlay connected to the residential, industrial and commercial AC feeders through eight VSCs.<span class="src">Fig. 1 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
 </figure>
-      <figure class="figure">
+          <figure class="figure wide">
+  <div class="fig-panels"><div><button class="fig-img" type="button" aria-label="Enlarge panel: (a) No controller"><img src="assets/figures/access-2026-fig13a-scenario4-no-controller.webp" width="640" height="1348" loading="lazy" decoding="async" alt="Bus voltages and feeder currents over 24 h under Load Scenario-4 with no controller: voltages dip below the lower limit and currents exceed the feeder limits."></button><span class="panel-label">(a) No controller</span></div><div><button class="fig-img" type="button" aria-label="Enlarge panel: (b) HHO setpoints"><img src="assets/figures/access-2026-fig13b-scenario4-hho.webp" width="640" height="1348" loading="lazy" decoding="async" alt="Bus voltages and feeder currents over 24 h under Load Scenario-4 with HHO-optimised VSC setpoints: voltages and currents stay within limits."></button><span class="panel-label">(b) HHO setpoints</span></div><div><button class="fig-img" type="button" aria-label="Enlarge panel: (c) PSO setpoints"><img src="assets/figures/access-2026-fig13c-scenario4-pso.webp" width="640" height="1348" loading="lazy" decoding="async" alt="Bus voltages and feeder currents over 24 h under Load Scenario-4 with PSO-optimised VSC setpoints: voltages and currents stay within limits."></button><span class="panel-label">(c) PSO setpoints</span></div></div>
+  <figcaption><b>Voltages and currents under Load Scenario-4</b>24-hour bus voltages (top) and feeder currents (bottom) for residential, industrial and commercial feeders. Dashed lines mark the operating limits.<span class="src">Fig. 13 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
+</figure>
+        </div>
+      </div>
+
+      <!-- ===== EPSR 2026 ===== -->
+      <div class="tabpanel" role="tabpanel" id="fig-ann-hho" aria-labelledby="ft-ann" hidden>
+        <p class="lead-in">The <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">Electric Power Systems Research (2026)</a> study controls the inverter of a 9-bus hybrid microgrid with PV and unbalanced loads using a neural network whose weights are tuned by an enhanced Harris Hawks Optimiser with gradient-informed energy boosting.</p>
+        <div class="fig-grid">
+          <figure class="figure">
   <button class="fig-img" type="button" aria-label="Enlarge figure: Proposed 9-bus hybrid AC/DC microgrid"><img src="assets/figures/epsr-2026-fig1-9-bus-microgrid.webp" width="1400" height="1526" loading="lazy" decoding="async" alt="Single-line diagram of a 9-bus hybrid AC/DC microgrid with commercial and industrial buses, balanced and unbalanced loads, a DC-AC inverter controlled by the ANN-HHO framework, and a 100 kW PV array with ANN-GWO MPPT and a DC-DC converter."></button>
   <figcaption><b>Proposed 9-bus hybrid AC/DC microgrid</b>Test system with balanced and unbalanced loads and a 100 kW PV subsystem interfaced through a DC/AC inverter controlled by the ANN–HHO framework.<span class="src">Fig. 1 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
 </figure>
-      <figure class="figure">
+          <figure class="figure">
   <button class="fig-img" type="button" aria-label="Enlarge figure: ANN–HHO controller structure"><img src="assets/figures/epsr-2026-fig3-ann-hho-structure.webp" width="1800" height="1262" loading="lazy" decoding="async" alt="Neural-network diagram: inputs (bus powers and total losses) feed hidden layers and an output neuron producing the inverter control signal; weights are updated by an enhanced HHO algorithm implemented in a MATLAB script linked to the Simulink microgrid model."></button>
   <figcaption><b>ANN–HHO controller structure</b>Neural-network controller whose weights are tuned by the enhanced Harris Hawks Optimiser using multi-objective fitness functions and operating constraints.<span class="src">Fig. 3 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
 </figure>
+          <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Convergence comparison of ANN–HHO with HHO, PSO, GA and GWO"><img src="assets/figures/epsr-2026-fig5-convergence-comparison.webp" width="1600" height="999" loading="lazy" decoding="async" alt="Line plot of best normalised fitness versus iteration (0 to 400) for the proposed ANN-HHO, traditional HHO, PSO, GA and GWO; the proposed ANN-HHO reaches the lowest value."></button>
+  <figcaption><b>Convergence comparison of ANN–HHO with HHO, PSO, GA and GWO</b>Best normalised fitness against iteration for five optimisers under the same operating conditions.<span class="src">Fig. 5 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
+</figure>
+          <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Line-to-line voltages: proposed vs traditional ANN–HHO"><img src="assets/figures/epsr-2026-fig8-ll-voltages.webp" width="1600" height="992" loading="lazy" decoding="async" alt="Bar chart of line-to-line voltages in per unit at commercial and industrial buses, without PV, and with PV under the proposed and traditional ANN-HHO, against an accepted zone of 0.95 to 1.05 pu."></button>
+  <figcaption><b>Line-to-line voltages: proposed vs traditional ANN–HHO</b>Commercial and industrial feeder voltages without PV and with PV under the proposed and traditional ANN–HHO, against the 0.95–1.05 pu accepted zone used in the study.<span class="src">Fig. 8 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
+</figure>
+        </div>
+        <h3 style="margin-top:26px">Reported comparison with the traditional ANN–HHO</h3>
+        <div class="table-wrap"><table class="compare">
+          <thead><tr><th scope="col">Metric</th><th scope="col">Traditional ANN–HHO</th><th scope="col">Proposed ANN–HHO</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Voltage regulation (L–L)</th><td>0.828–0.952 pu (violations)</td><td>0.95–1.05 pu</td></tr>
+            <tr><th scope="row">Line-loss reduction</th><td>Up to 15 %</td><td>85 % average, 98.5 % maximum</td></tr>
+            <tr><th scope="row">Computational cost</th><td>1.81 s/iteration, 298 iterations</td><td>1.42 s/iteration, 290 iterations</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-caption"><span class="verify ms">Source: final accepted manuscript · version-of-record check pending</span><br>Excerpt of the table &ldquo;Performance Comparison: Traditional vs. Proposed ANN–HHO&rdquo;, Kamoona et al., <i>Electric Power Systems Research</i> 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a>. The traditional column refers to the earlier method cited in the article. Timings are on the study&rsquo;s workstation (MATLAB/Simulink).</p>
+      </div>
+
+      <!-- ===== RIE 2026 ===== -->
+      <div class="tabpanel" role="tabpanel" id="fig-ofo" aria-labelledby="ft-ofo" hidden>
+        <p class="lead-in">The <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">Results in Engineering (2026)</a> study updates VSC setpoints online from measurements, using online feedback optimisation with perturbation-based gradient estimation, so no network model is needed. Figures from this CC BY-NC-ND article are shown unmodified.</p>
+        <div class="fig-grid">
+          <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Model-free online feedback optimisation architecture"><img src="assets/figures/rie-2026-fig3-ofo-architecture.webp" width="1800" height="1088" loading="lazy" decoding="async" alt="Architecture diagram: measured AC bus voltages, feeder currents and power at the point of interconnection feed an online feedback optimisation block (constraint check, dual-variable updates, gradient computation, projection) which sends active and reactive setpoints to the VSCs of the hybrid AC/DC CIGRE LV network."></button>
+  <figcaption><b>Model-free online feedback optimisation architecture</b>Measurements from the network drive constraint checks, dual-variable updates and projected gradient steps that output VSC active and reactive power setpoints — without an explicit network model.<span class="src">Fig. 3 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+</figure>
+          <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: OFO convergence under AC overload (Case-1)"><img src="assets/figures/rie-2026-fig13-ofo-convergence.webp" width="1600" height="872" loading="lazy" decoding="async" alt="Two-axis line plot over 15 iterations: imported power at MV0 falls from about 827 kW to about 820 kW while the constraint violation index falls to zero, with feasibility reached at iteration 8."></button>
+  <figcaption><b>OFO convergence under AC overload (Case-1)</b>Imported power at the main-grid connection and the aggregate constraint-violation index during the OFO iterations; feasibility is reached at iteration 8.<span class="src">Fig. 13 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+</figure>
+          <figure class="figure wide">
+  <div class="fig-panels"><div><button class="fig-img" type="button" aria-label="Enlarge panel: (a) Base case"><img src="assets/figures/rie-2026-fig5a-case1-base.webp" width="640" height="1303" loading="lazy" decoding="async" alt="Per-unit bus voltages and feeder currents over 24 h in the Case-1 AC-overload scenario without a controller: voltages fall below 0.95 pu and a feeder current exceeds its limit."></button><span class="panel-label">(a) Base case</span></div><div><button class="fig-img" type="button" aria-label="Enlarge panel: (b) PSO"><img src="assets/figures/rie-2026-fig5b-case1-pso.webp" width="640" height="1303" loading="lazy" decoding="async" alt="Per-unit bus voltages and feeder currents over 24 h in Case-1 with PSO: voltages are within limits but a 16.6 A current-limit exceedance remains in the commercial feeder."></button><span class="panel-label">(b) PSO</span></div><div><button class="fig-img" type="button" aria-label="Enlarge panel: (c) Proposed OFO"><img src="assets/figures/rie-2026-fig5c-case1-ofo.webp" width="640" height="1303" loading="lazy" decoding="async" alt="Per-unit bus voltages and feeder currents over 24 h in Case-1 with the proposed OFO: voltages and currents stay within limits."></button><span class="panel-label">(c) Proposed OFO</span></div></div>
+  <figcaption><b>Voltage and current in the Case-1 AC-overload scenario</b>24-hour per-unit bus voltages (top) and feeder currents (bottom). PSO leaves a 16.6 A current-limit exceedance; OFO keeps all quantities within limits without a network model.<span class="src">Fig. 5 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+</figure>
+          <figure class="figure wide">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Comparative evaluation of PSO, classical OFO and proposed OFO"><img src="assets/figures/rie-2026-fig14-comparative-evaluation.webp" width="1800" height="584" loading="lazy" decoding="async" alt="Three bar charts comparing PSO 2x15, classical OFO, proposed OFO and PSO 15x50 in number of model evaluations, iterations to convergence and final normalised objective."></button>
+  <figcaption><b>Comparative evaluation of PSO, classical OFO and proposed OFO</b>Model evaluations, iterations to convergence and final normalised objective for the four strategies.<span class="src">Fig. 14 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+</figure>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section" id="results">
   <div class="wrap">
-    <div class="section-head"><div><span class="overline">Verified results</span><h2>Selected quantitative results</h2>
-    <p>Values are taken directly from the figures and tables of the cited articles; they are not recomputed or rescaled. Each chart has a data table and a link to the source. The two studies use different scenarios and should not be compared with each other.</p></div></div>
+    <div class="section-head"><div><span class="overline">Quantitative results</span><h2>Selected results in numbers</h2>
+    <p>Each chart has a data table, its source figure or table and DOI, and a badge showing how its values were verified. The two studies use different scenarios, so their numbers should not be compared with each other.</p></div></div>
     <div class="grid c2">
       <div class="chart-card">
-  <h3 id="c-energy-t">Energy savings: HHO vs PSO</h3>
-  <p class="sub">24-hour energy savings with optimised VSC setpoints, relative to operation without the controller.</p>
+  <span class="verify data" title="Values computed from the public dataset released with the article; they reproduce the means and standard deviations printed in the published figure.">Source: public dataset released with the article · matches the published figure</span>
+  <h3 id="c-trials-t">Repeatability: final power over ten independent runs</h3>
+  <p class="sub">Average power at the main-grid connection (MV0) reached by each optimiser in ten independent trials (population 2, 20 iterations, Load Scenario-4). Lower is better; dashed lines are the means.</p>
   <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
-  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-energy-t">
-    <script type="application/json">{"unit": "kWh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [196.3, 115.4, 120.9]}, {"name": "PSO", "slot": 2, "values": [169.2, 88.2, 93.7]}], "decimals": 1}</script>
+  <div class="chart" data-chart data-label="Line chart of final average power per trial for HHO and PSO over ten trials" aria-describedby="c-trials-t">
+    <script type="application/json">{"type": "line", "unit": "kW", "categories": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "series": [{"name": "HHO", "slot": 1, "values": [503.69, 503.89, 503.8, 503.77, 503.87, 503.64, 503.95, 503.78, 503.71, 503.96]}, {"name": "PSO", "slot": 2, "values": [505.0, 504.0, 505.1, 504.4, 505.84, 504.42, 504.22, 504.72, 505.64, 506.19]}], "decimals": 2, "xLabel": "Trial", "axisDecimals": 1, "refLines": [{"value": 503.81, "slot": 1, "label": "HHO mean 503.81"}, {"value": 504.95, "slot": 2, "label": "PSO mean 504.95"}]}</script>
     <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
   </div>
   <details><summary>Data table</summary>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">196.3</td><td class="num">169.2</td></tr><tr><td>Scenario-3</td><td class="num">115.4</td><td class="num">88.2</td></tr><tr><td>Scenario-4</td><td class="num">120.9</td><td class="num">93.7</td></tr></tbody></table></div>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Trial</th><th class="num">HHO (kW)</th><th class="num">PSO (kW)</th></tr></thead><tbody><tr><td>1</td><td class="num">503.69</td><td class="num">505.00</td></tr><tr><td>2</td><td class="num">503.89</td><td class="num">504.00</td></tr><tr><td>3</td><td class="num">503.80</td><td class="num">505.10</td></tr><tr><td>4</td><td class="num">503.77</td><td class="num">504.40</td></tr><tr><td>5</td><td class="num">503.87</td><td class="num">505.84</td></tr><tr><td>6</td><td class="num">503.64</td><td class="num">504.42</td></tr><tr><td>7</td><td class="num">503.95</td><td class="num">504.22</td></tr><tr><td>8</td><td class="num">503.78</td><td class="num">504.72</td></tr><tr><td>9</td><td class="num">503.71</td><td class="num">505.64</td></tr><tr><td>10</td><td class="num">503.96</td><td class="num">506.19</td></tr></tbody></table></div>
   </details>
-  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 11 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+  <p class="note">Data: trials_pop2_iter20.json in the article&rsquo;s code repository <a href="https://github.com/MustafaKamoona/ACDC_CIGRE_PSO_HHO_Final" target="_blank" rel="noopener noreferrer">ACDC_CIGRE_PSO_HHO_Final</a>; reproduces Fig. 5 and Fig. 6 of Kamoona &amp; Mauricio, IEEE Access 2026 (HHO mean 503.81 kW, s.d. 0.1029 kW; PSO mean 504.95 kW, s.d. 0.7005 kW) · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
 </div>
       <div class="chart-card">
-  <h3 id="c-reactive-t">Reactive energy reduction: HHO vs PSO</h3>
-  <p class="sub">24-hour reduction of reactive energy drawn from the main grid, for the same scenarios.</p>
-  <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
-  <div class="chart" data-chart data-label="Grouped column chart of reactive energy reduction in kvarh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-reactive-t">
-    <script type="application/json">{"unit": "kvarh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [4221, 2733, 1651]}, {"name": "PSO", "slot": 2, "values": [3022, 1533, 451]}], "decimals": 0}</script>
-    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
-  </div>
-  <details><summary>Data table</summary>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kvarh)</th><th class="num">PSO (kvarh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">4,221</td><td class="num">3,022</td></tr><tr><td>Scenario-3</td><td class="num">2,733</td><td class="num">1,533</td></tr><tr><td>Scenario-4</td><td class="num">1,651</td><td class="num">451</td></tr></tbody></table></div>
-  </details>
-  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 11 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
-</div>
-      <div class="chart-card">
-  <h3 id="c-ofo-t">Energy savings: model-free OFO vs PSO</h3>
-  <p class="sub">Imported-energy reduction relative to the base case, under equal per-step iteration budgets (PSO 2×15).</p>
-  <div class="legend"><span><i style="background:var(--series-1)"></i>OFO (model-free)</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
-  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for OFO and PSO across cases 0 to 2" aria-describedby="c-ofo-t">
-    <script type="application/json">{"unit": "kWh", "categories": ["Case-0", "Case-1", "Case-2"], "series": [{"name": "OFO (model-free)", "slot": 1, "values": [125.5, 161.2, 121.0]}, {"name": "PSO", "slot": 2, "values": [105.4, 74.7, 73.7]}], "decimals": 1}</script>
-    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
-  </div>
-  <details><summary>Data table</summary>
-    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">OFO (model-free) (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Case-0</td><td class="num">125.5</td><td class="num">105.4</td></tr><tr><td>Case-1</td><td class="num">161.2</td><td class="num">74.7</td></tr><tr><td>Case-2</td><td class="num">121.0</td><td class="num">73.7</td></tr></tbody></table></div>
-  </details>
-  <p class="note">Data: Kamoona et al., Results in Engineering 2026, Fig. 7 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a></p>
-</div>
-      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
   <h3>Constraint violations without and with optimised setpoints</h3>
   <p class="sub">Largest voltage and current-limit violations observed in the hybrid AC/DC CIGRE LV network over 24 h.</p>
   <div class="table-wrap"><table class="data">
@@ -162,8 +261,114 @@
   </table></div>
   <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Table “Voltage and Current Violations Across Load Scenarios” · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
 </div>
+      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
+  <h3 id="c-energy-t">Energy savings: HHO vs PSO</h3>
+  <p class="sub">24-hour energy savings with optimised VSC setpoints, relative to operation without the controller.</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-energy-t">
+    <script type="application/json">{"type": "bar", "unit": "kWh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [196.3, 115.4, 120.9]}, {"name": "PSO", "slot": 2, "values": [169.2, 88.2, 93.7]}], "decimals": 1}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">196.3</td><td class="num">169.2</td></tr><tr><td>Scenario-3</td><td class="num">115.4</td><td class="num">88.2</td></tr><tr><td>Scenario-4</td><td class="num">120.9</td><td class="num">93.7</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 14 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+</div>
+      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
+  <h3 id="c-reactive-t">Reactive energy reduction: HHO vs PSO</h3>
+  <p class="sub">24-hour reduction of reactive energy drawn from the main grid, for the same scenarios.</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of reactive energy reduction in kvarh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-reactive-t">
+    <script type="application/json">{"type": "bar", "unit": "kvarh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [4221, 2733, 1651]}, {"name": "PSO", "slot": 2, "values": [3022, 1533, 451]}], "decimals": 0}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kvarh)</th><th class="num">PSO (kvarh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">4,221</td><td class="num">3,022</td></tr><tr><td>Scenario-3</td><td class="num">2,733</td><td class="num">1,533</td></tr><tr><td>Scenario-4</td><td class="num">1,651</td><td class="num">451</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 14 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+</div>
+      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
+  <h3 id="c-ofo-t">Energy savings: model-free OFO vs PSO</h3>
+  <p class="sub">Imported-energy reduction relative to the base case, under equal per-step iteration budgets (PSO 2×15).</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>OFO (model-free)</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for OFO and PSO across cases 0 to 2" aria-describedby="c-ofo-t">
+    <script type="application/json">{"type": "bar", "unit": "kWh", "categories": ["Case-0", "Case-1", "Case-2"], "series": [{"name": "OFO (model-free)", "slot": 1, "values": [125.5, 161.2, 121.0]}, {"name": "PSO", "slot": 2, "values": [105.4, 74.7, 73.7]}], "decimals": 1}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">OFO (model-free) (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Case-0</td><td class="num">125.5</td><td class="num">105.4</td></tr><tr><td>Case-1</td><td class="num">161.2</td><td class="num">74.7</td></tr><tr><td>Case-2</td><td class="num">121.0</td><td class="num">73.7</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona et al., Results in Engineering 2026, Fig. 7 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a></p>
+</div>
+      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
+  <h3 id="c-runtime-t">Computation per hourly control step</h3>
+  <p class="sub">Total execution time per one-hour control step on the study&rsquo;s workstation (Python/PyDAE). Model evaluations: PSO 2×15 = 30, OFO = 150, PSO 15×50 = 750.</p>
+  
+  <div class="chart" data-chart data-label="Column chart of execution time per control step: PSO 2x15 36.6 s, OFO 165 s, PSO 15x50 975 s" aria-describedby="c-runtime-t">
+    <script type="application/json">{"type": "bar", "unit": "s", "categories": ["PSO 2×15", "OFO (model-free)", "PSO 15×50"], "series": [{"name": "Execution time", "slot": 1, "values": [36.6, 165.0, 975.0]}], "decimals": 1}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Method</th><th class="num">Execution time (s)</th></tr></thead><tbody><tr><td>PSO 2×15</td><td class="num">36.6</td></tr><tr><td>OFO (model-free)</td><td class="num">165.0</td></tr><tr><td>PSO 15×50</td><td class="num">975.0</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona et al., Results in Engineering 2026, table &ldquo;Execution environment and computational-time comparison&rdquo; · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a></p>
+</div>
+      <div class="chart-card">
+  <span class="verify ms" title="Numbers are taken from the authors&rsquo; final accepted manuscript of the cited article. They have not yet been checked against the publisher&rsquo;s version of record.">Source: final accepted manuscript · version-of-record check pending</span>
+  <h3 id="c-quality-t">Final solution quality (lower is better)</h3>
+  <p class="sub">Final normalised objective value reached by each strategy in Case-1 (AC overload). PSO 15×50 needs a full network model.</p>
+  
+  <div class="chart" data-chart data-label="Column chart of final normalised objective: PSO 2x15 0.23, classical OFO 0.14, proposed OFO 0.09, PSO 15x50 0.06" aria-describedby="c-quality-t">
+    <script type="application/json">{"type": "bar", "unit": "normalised objective", "categories": ["PSO 2×15", "Classical OFO", "Proposed OFO", "PSO 15×50"], "series": [{"name": "Final objective", "slot": 1, "values": [0.23, 0.14, 0.09, 0.06]}], "decimals": 2}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Strategy</th><th class="num">Final objective (normalised objective)</th></tr></thead><tbody><tr><td>PSO 2×15</td><td class="num">0.23</td></tr><tr><td>Classical OFO</td><td class="num">0.14</td></tr><tr><td>Proposed OFO</td><td class="num">0.09</td></tr><tr><td>PSO 15×50</td><td class="num">0.06</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona et al., Results in Engineering 2026, Fig. 14 and text · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a></p>
+</div>
     </div>
     <div class="note-box" style="margin-top:22px"><b>Reading these results.</b> In the IEEE Access study, HHO and PSO compute fixed VSC setpoints offline with a digital twin (Load Scenario-4) and apply them to all scenarios. In the Results in Engineering study, OFO updates setpoints online from measurements; PSO is given the same per-step iteration budget (swarm of 2 × 15 iterations). A fully tuned PSO (15 × 50) reached near-identical savings to OFO in Case-2 but requires a network model.</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="section-head"><div><span class="overline">Method comparison</span><h2>Digital-twin optimisation vs. online feedback optimisation</h2>
+    <p>Two complementary ways of choosing converter setpoints used in my work.</p></div></div>
+    <div class="table-wrap"><table class="compare">
+      <thead><tr><th scope="col">Aspect</th><th scope="col">Digital-twin metaheuristic optimisation<br><small>IEEE Access 2026</small></th><th scope="col">Model-free online feedback optimisation<br><small>Results in Engineering 2026</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Network model needed</th><td>Yes: a DAE model of the network (PyDAE)</td><td>No: sensitivities are estimated from small setpoint perturbations</td></tr>
+        <tr><th scope="row">When setpoints are computed</th><td>Offline, once, for the most demanding scenario</td><td>Online, at every hourly control step</td></tr>
+        <tr><th scope="row">Output</th><td>Fixed setpoints for decentralised VSC operation</td><td>Setpoints updated from fresh measurements</td></tr>
+        <tr><th scope="row">Constraint handling</th><td>Penalty terms in the fitness function</td><td>Dual variables (augmented Lagrangian) driven by measured violations</td></tr>
+        <tr><th scope="row">Data at run time</th><td>None beyond the stored setpoints</td><td>Bus voltages, feeder currents, power at the grid connection</td></tr>
+        <tr><th scope="row">Main strength</th><td>No communication needed after deployment; validated on a high-fidelity model</td><td>Adapts to changing loads and model errors</td></tr>
+        <tr><th scope="row">Main limitation</th><td>Results depend on model fidelity and on the scenarios considered</td><td>Needs measurements and perturbation runs at every step (150 evaluations per step in the study)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-caption">Summarised from the two cited articles. Characteristics refer to the formulations used in those studies.</p>
+
+    <div class="section-head" style="margin-top:40px"><div><h2 style="font-size:1.4rem">Methods and where they are applied</h2></div></div>
+    <div class="table-wrap"><table class="compare">
+      <thead><tr><th scope="col">Method</th><th scope="col">Representative application</th><th scope="col">Publication</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Droop control (primary)</th><td>Power sharing between VSCs in three hybrid LV topologies</td><td><a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">Eng 2026</a></td></tr>
+        <tr><th scope="row">Digital twin + HHO / PSO</th><td>Offline synthesis of eight VSC setpoints</td><td><a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">IEEE Access 2026</a></td></tr>
+        <tr><th scope="row">Neural network + enhanced HHO</th><td>Inverter control in a 9-bus microgrid with PV and unbalanced loads</td><td><a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">EPSR 2026</a></td></tr>
+        <tr><th scope="row">Model-free online feedback optimisation</th><td>Hourly setpoint updates for multiple VSCs</td><td><a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">Results in Engineering 2026</a></td></tr>
+        <tr><th scope="row">OFO with disturbance estimation</th><td>DC-link voltage regulation and power sharing</td><td><a href="https://doi.org/10.1109/CANDO-EPE71091.2026.11569462" target="_blank" rel="noopener noreferrer">CANDO-EPE 2026</a></td></tr>
+        <tr><th scope="row">Deep Q-learning (RG-DQL, FP-DQL)</th><td>Voltage regulation; inverter control in islanded microgrids</td><td><a href="https://doi.org/10.1109/ACDSA67686.2026.11467929" target="_blank" rel="noopener noreferrer">ACDSA 2026</a>, <a href="https://doi.org/10.1109/ICICCS67901.2026.11502612" target="_blank" rel="noopener noreferrer">ICICCS 2026</a></td></tr>
+        <tr><th scope="row">Neural and disturbance-learning vector control</th><td>VSC current and DC-link control</td><td><a href="https://doi.org/10.1109/ICAISS68683.2026.11526541" target="_blank" rel="noopener noreferrer">ICAISS 2026</a>, <a href="https://doi.org/10.1109/GPECOM70462.2026.11578862" target="_blank" rel="noopener noreferrer">GPECOM 2026</a>, <a href="https://doi.org/10.1109/ICEESI68020.2026.11583233" target="_blank" rel="noopener noreferrer">ICEESI 2026</a></td></tr>
+        <tr><th scope="row">Event-triggered hierarchical control</th><td>Communication-aware secondary coordination</td><td><a href="https://doi.org/10.1109/GPECOM70462.2026.11578658" target="_blank" rel="noopener noreferrer">GPECOM 2026</a></td></tr>
+        <tr><th scope="row">ANN + grey wolf optimiser</th><td>Maximum power point tracking for PV</td><td><a href="https://doi.org/10.1109/GPECOM61896.2024.10582686" target="_blank" rel="noopener noreferrer">GPECOM 2024</a></td></tr>
+      </tbody>
+    </table></div>
   </div>
 </section>
 
@@ -191,6 +396,7 @@
           <li><a href="publications.html">Publications</a></li>
           <li><a href="software.html">Software &amp; Data</a></li>
           <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
         </ul>
       </div>
       <div>
@@ -205,7 +411,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
-      <span><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
     </div>
   </div>
 </footer>
@@ -216,5 +422,6 @@
 </dialog>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/charts.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

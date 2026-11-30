@@ -28,7 +28,7 @@
   <nav class="wrap nav" aria-label="Main">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html" aria-current="page">Insights</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html" aria-current="page">Insights</a></li><li><a href="tools.html">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-tools">
       <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
@@ -117,6 +117,17 @@
   <p>A common primal–dual form updates the converter setpoints <i>u</i> and constraint multipliers <i>λ</i> at each step <i>k</i>:</p>
   <p class="eq">u<sub>k+1</sub> = Π<sub>U</sub>[ u<sub>k</sub> − α · ( ∇f(u<sub>k</sub>) + Ĵ<sub>k</sub><sup>T</sup> λ<sub>k</sub> ) ]<br>λ<sub>k+1</sub> = max( 0, λ<sub>k</sub> + β · g(y<sub>k</sub>) )</p>
   <p>Here <i>y<sub>k</sub></i> are <i>measured</i> outputs (bus voltages, feeder currents), <i>g(y) ≤ 0</i> encodes their limits, Π<sub>U</sub> projects onto the converter capability set, and <i>Ĵ</i> is the sensitivity of outputs to setpoints. Because the constraint term is driven by measurements, the loop corrects for model errors and disturbances. Grid physics, in effect, solves the power flow.</p>
+  <div class="table-wrap"><table class="compare" style="margin:18px 0">
+    <caption class="sr-only">Model-based versus model-free setpoint optimisation</caption>
+    <thead><tr><th scope="col">Aspect</th><th scope="col">Model-based (e.g. OPF)</th><th scope="col">Model-free / feedback-based</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Requires</th><td>Network topology, line and load parameters, forecasts</td><td>Measurements of the constrained outputs; small test perturbations (or an approximate sensitivity)</td></tr>
+      <tr><th scope="row">Sensitive to</th><td>Model and parameter errors</td><td>Measurement quality, step-size tuning, perturbation size</td></tr>
+      <tr><th scope="row">Optimality</th><td>Optimal for the model, if the model is right</td><td>Tracks a local optimum of the real system over several steps</td></tr>
+      <tr><th scope="row">Constraint satisfaction</th><td>Predicted; may be violated if the model is wrong</td><td>Enforced on measured values, asymptotically</td></tr>
+      <tr><th scope="row">Computation</th><td>One larger solve per decision</td><td>Simple updates per step, plus perturbation evaluations if fully model-free</td></tr>
+    </tbody>
+  </table></div>
   <p>In a fully <b>model-free</b> variant, <i>Ĵ</i> is itself estimated from small perturbations of the setpoints instead of from a network model. This costs extra evaluations. In my Results in Engineering study, about 150 evaluations per step versus 30 for the PSO baseline, but it removes the need for network parameters.</p>
   <div class="takeaways">
     <h3>Key points</h3>
@@ -140,6 +151,17 @@
     <li><b>Safety filters</b>, such as control-barrier-function filters, that minimally modify commands to keep the system inside a safe set.</li>
     <li><b>Measurement validity checks</b>, because a controller acting on stale, saturated or faulty sensor data is unsafe however good its policy.</li>
   </ul>
+  <div class="table-wrap"><table class="compare" style="margin:18px 0">
+    <caption class="sr-only">Control approaches and the information they require</caption>
+    <thead><tr><th scope="col">Approach</th><th scope="col">Information needed to design</th><th scope="col">Information needed at run time</th><th scope="col">Typical guarantee</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PI / droop control</th><td>Simple plant model or tuning rules</td><td>Local measurements</td><td>Linear stability margins for the design model</td></tr>
+      <tr><th scope="row">Model-based optimisation</th><td>Network model</td><td>Forecasts or state estimate</td><td>Optimal for the model</td></tr>
+      <tr><th scope="row">Online feedback optimisation</th><td>Sensitivity estimate (or none, if model-free)</td><td>Measured outputs each step</td><td>Convergence under stated assumptions</td></tr>
+      <tr><th scope="row">Reinforcement learning</th><td>Simulator or historical data for training</td><td>Observed state</td><td>Empirical; no general safety guarantee</td></tr>
+      <tr><th scope="row">Neural / adaptive control</th><td>Network structure, learning rules</td><td>Measurements for online adaptation</td><td>Depends on the specific design; often empirical</td></tr>
+    </tbody>
+  </table></div>
   <p>My released Control Readiness Index (CRI) software explores this question directly: deciding online, from input–output data, operating limits and measurement quality, whether a learning-based or optimisation-driven controller should be given authority, and otherwise keeping the fallback in charge.</p>
   <div class="takeaways">
     <h3>Key points</h3>
@@ -172,6 +194,7 @@
           <li><a href="publications.html">Publications</a></li>
           <li><a href="software.html">Software &amp; Data</a></li>
           <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
         </ul>
       </div>
       <div>
@@ -186,7 +209,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
-      <span><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
     </div>
   </div>
 </footer>
@@ -196,5 +219,6 @@
   <p></p>
 </dialog>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

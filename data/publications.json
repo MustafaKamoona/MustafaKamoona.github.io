@@ -1,0 +1,390 @@
+{
+  "orcid": "0000-0002-2873-6218",
+  "last_checked": "2026-11-30",
+  "_note": "Curated publication database. Records here are shown on publications.html. Run scripts/orcid_sync.py to compare with the public ORCID record.",
+  "excluded": [],
+  "publications": [
+    {
+      "key": "rie2026",
+      "type": "journal",
+      "year": 2026,
+      "title": "Model-free online feedback optimization for multi-converter hybrid AC/DC low-voltage distribution networks",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio",
+        "Ameer L. Saleh",
+        "László Számel"
+      ],
+      "venue": "<i>Results in Engineering</i>, vol. 32, art. no. 113217, 2026",
+      "publisher": "Elsevier",
+      "doi": "10.1016/j.rineng.2026.113217",
+      "oa": "Open access · CC BY-NC-ND",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "epsr2026",
+      "type": "journal",
+      "year": 2026,
+      "title": "Adaptive ANN–HHO framework with gradient-informed energy boosting for voltage stability and power loss reduction in hybrid AC/DC microgrid",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Ameer L. Saleh",
+        "Juan Manuel Mauricio",
+        "László Számel"
+      ],
+      "venue": "<i>Electric Power Systems Research</i>, vol. 260, art. no. 113273, 2026",
+      "publisher": "Elsevier",
+      "doi": "10.1016/j.epsr.2026.113273",
+      "oa": "Open access · CC BY",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "access2026",
+      "type": "journal",
+      "year": 2026,
+      "title": "Design-Oriented Digital Twin Framework for Optimal VSC Setpoint Synthesis in Hybrid AC/DC CIGRE Low-Voltage Networks",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "<i>IEEE Access</i>, vol. 14, pp. 97232–97255, 2026",
+      "publisher": "IEEE",
+      "doi": "10.1109/ACCESS.2026.3707637",
+      "oa": "Open access · CC BY 4.0",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/ACDC_CIGRE_PSO_HHO_Final",
+          "icon": "github"
+        },
+        {
+          "label": "Data · IEEE DataPort",
+          "url": "https://doi.org/10.21227/98rq-9a79",
+          "icon": "database"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "eng2026",
+      "type": "journal",
+      "year": 2026,
+      "title": "Hybrid AC/DC Topologies for the CIGRE Low-Voltage Benchmark Performance Evaluation",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "<i>Eng</i>, vol. 7, no. 4, art. no. 147, 2026",
+      "publisher": "MDPI",
+      "doi": "10.3390/eng7040147",
+      "oa": "Open access · CC BY 4.0",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/New_Topologies_CIGRE",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.18325626",
+          "icon": "zenodo"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "ijies2023",
+      "type": "journal",
+      "year": 2023,
+      "title": "Intelligent Energy Management System Evaluation of Hybrid Electric Vehicle Based on Recurrent Wavelet Neural Network and PSO Algorithm",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Omer Cihan Kivanc",
+        "Oday A. Ahmed"
+      ],
+      "venue": "<i>International Journal of Intelligent Engineering and Systems</i>, vol. 16, no. 1, pp. 388–401, 2023",
+      "publisher": "INASS",
+      "doi": "10.22266/ijies2023.0228.34",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "gpecom2026etc",
+      "type": "conference",
+      "year": 2026,
+      "title": "Event-Triggered Hierarchical Control for Hybrid AC/DC Microgrids with Communication-Aware Secondary Coordination",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 8th Global Power, Energy and Communication Conference (GPECOM), pp. 1331–1337",
+      "publisher": "IEEE",
+      "doi": "10.1109/GPECOM70462.2026.11578658",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "gpecom2026odl",
+      "type": "conference",
+      "year": 2026,
+      "title": "Intelligent Online Disturbance Learning Vector Control for Voltage Source Converters in Hybrid AC/DC Microgrids",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 8th Global Power, Energy and Communication Conference (GPECOM), pp. 113–119",
+      "publisher": "IEEE",
+      "doi": "10.1109/GPECOM70462.2026.11578862",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/ODL-VC-Microgrid",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.19643303",
+          "icon": "zenodo"
+        },
+        {
+          "label": "Data · IEEE DataPort",
+          "url": "https://doi.org/10.21227/eax3-rd97",
+          "icon": "database"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "cando2026",
+      "type": "conference",
+      "year": 2026,
+      "title": "Model-Less Online Feedback Optimization with Disturbance Estimation for AC/DC Microgrids",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 IEEE 8th International Conference and Workshop Óbuda on Electrical and Power Engineering (CANDO-EPE), pp. 21–26",
+      "publisher": "IEEE",
+      "doi": "10.1109/CANDO-EPE71091.2026.11569462",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/ACDC_OFO-DE",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.19410797",
+          "icon": "zenodo"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "icaiss2026",
+      "type": "conference",
+      "year": 2026,
+      "title": "Autonomous Neural Vector Control for Hybrid AC/DC Microgrids",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 Fourth International Conference on Augmented Intelligence and Sustainable Systems (ICAISS), pp. 1513–1518",
+      "publisher": "IEEE",
+      "doi": "10.1109/ICAISS68683.2026.11526541",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "iceesi2026",
+      "type": "conference",
+      "year": 2026,
+      "title": "Model-Less Neural Dual-Sequence Adaptive Control for Grid-Connected Hybrid AC/DC Microgrid",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 International Conference on Electrical and Electronics for Sustainable Innovations (ICEESI), pp. 1–6",
+      "publisher": "IEEE",
+      "doi": "10.1109/ICEESI68020.2026.11583233",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/NDSA-Grid-Connected-AC-DC-Microgrid",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.18430394",
+          "icon": "zenodo"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "iciccs2026",
+      "type": "conference",
+      "year": 2026,
+      "title": "Model-Less Forecast-Proactive Intelligent Control for Inverter in Islanded Microgrid",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 9th International Conference on Intelligent Computing and Control Systems (ICICCS), pp. 111–116",
+      "publisher": "IEEE",
+      "doi": "10.1109/ICICCS67901.2026.11502612",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/Model-Less-FP-DQL-Control-Inverter",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.18388844",
+          "icon": "zenodo"
+        },
+        {
+          "label": "Data · IEEE DataPort",
+          "url": "https://doi.org/10.21227/h9am-hb38",
+          "icon": "database"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "acdsa2026",
+      "type": "conference",
+      "year": 2026,
+      "title": "A Model-Free Reward–Gradient–Informed Deep Q-Learning (RG-DQL) for Adaptive Voltage Regulation in Hybrid AC/DC Microgrid",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2026 International Conference on Artificial Intelligence, Computer, Data Sciences and Applications (ACDSA), pp. 1–6",
+      "publisher": "IEEE",
+      "doi": "10.1109/ACDSA67686.2026.11467929",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/RG-DQL-Microgrid",
+          "icon": "github"
+        },
+        {
+          "label": "Zenodo",
+          "url": "https://doi.org/10.5281/zenodo.19646253",
+          "icon": "zenodo"
+        },
+        {
+          "label": "Data · IEEE DataPort",
+          "url": "https://doi.org/10.21227/cm9p-v930",
+          "icon": "database"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "aip2025",
+      "type": "conference",
+      "year": 2025,
+      "title": "Enhancement proportional control for pneumatic actuator of active ankle foot orthosis based on CSA optimization method",
+      "authors": [
+        "Khudhair Alradhi",
+        "Mehrzad Nasirian",
+        "Mustafa A. Kamoona",
+        "Falah Hasan Abdulsadah"
+      ],
+      "venue": "<i>AIP Conference Proceedings</i>, vol. 3211, art. no. 100003, 2025",
+      "publisher": "AIP Publishing",
+      "doi": "10.1063/5.0257350",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "gpecom2024",
+      "type": "conference",
+      "year": 2024,
+      "title": "Advanced MPPT Strategy for PV Solar Energy Systems Using ANN-GWO",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio",
+        "Ameer L. Saleh",
+        "László Számel"
+      ],
+      "venue": "2024 6th Global Power, Energy and Communication Conference (GPECOM), pp. 439–444",
+      "publisher": "IEEE",
+      "doi": "10.1109/GPECOM61896.2024.10582686",
+      "oa": "",
+      "links": [
+        {
+          "label": "Code (MATLAB)",
+          "url": "https://github.com/MustafaKamoona/ANN-GWO_MATLAB",
+          "icon": "github"
+        }
+      ],
+      "source": "curated"
+    },
+    {
+      "key": "cando2023",
+      "type": "conference",
+      "year": 2023,
+      "title": "Optimization of String Efficiency Insulators for 33kV and 132kV Based on Modified Particle Swarm Optimization",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Ameer L. Saleh",
+        "László Számel",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "2023 IEEE 6th International Conference and Workshop Óbuda on Electrical and Power Engineering (CANDO-EPE), pp. 29–36",
+      "publisher": "IEEE",
+      "doi": "10.1109/CANDO-EPE60507.2023.10418036",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "lnns2023",
+      "type": "conference",
+      "year": 2023,
+      "title": "Intelligent Energy Management System for Hybrid Electric Vehicle Based on Optimization Wavelet Neural Network by PSO Algorithm",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Omer Cihan Kivanc",
+        "Oday A. Ahmed"
+      ],
+      "venue": "In <i>Intelligent and Fuzzy Techniques for Emerging Conditions and Digital Transformation</i>, Lecture Notes in Networks and Systems, pp. 558–573, 2023",
+      "publisher": "Springer",
+      "doi": "10.1007/978-3-031-25344-7_51",
+      "oa": "",
+      "links": [],
+      "source": "curated"
+    },
+    {
+      "key": "intech2023",
+      "type": "chapter",
+      "year": 2023,
+      "title": "Load-Sharing Management for Fuel Cell Hybrid Electric Vehicle (FCHEV) Based on Intelligent Controllers and Optimization Algorithms",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "In <i>Electric Vehicles – Design, Modelling and Simulation</i>, 2023",
+      "publisher": "IntechOpen",
+      "doi": "10.5772/intechopen.113001",
+      "oa": "Open access · CC BY 3.0",
+      "links": [],
+      "source": "curated"
+    }
+  ]
+}

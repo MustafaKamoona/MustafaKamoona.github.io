@@ -79,6 +79,41 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".icon-btn")) dlg.close(); });
   }
 
+  /* ---- tabs (WAI-ARIA tabs pattern; used by tools, figure explorer, topology selector) ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tabs]"), function (wrap) {
+    var tabs = Array.prototype.filter.call(wrap.querySelectorAll('[role="tab"]'), function (t) { return t.closest("[data-tabs]") === wrap; });
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+      document.dispatchEvent(new CustomEvent("tabchange"));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        select(t);
+        if (wrap.hasAttribute("data-tabs-hash") && history.replaceState) history.replaceState(null, "", "#" + t.getAttribute("aria-controls"));
+      });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, j = null;
+        if (k === "ArrowRight" || k === "ArrowDown") j = (i + 1) % tabs.length;
+        else if (k === "ArrowLeft" || k === "ArrowUp") j = (i - 1 + tabs.length) % tabs.length;
+        else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+      });
+    });
+    function fromHash() {
+      var h = window.location.hash.slice(1);
+      var pre = h && tabs.filter(function (t) { return t.getAttribute("aria-controls") === h; })[0];
+      if (pre) { select(pre); var panel = document.getElementById(h); if (panel) panel.scrollIntoView({ block: "start" }); }
+    }
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  });
+
   /* ---- publication filter ---- */
   var list = document.getElementById("pub-list");
   if (list) {
