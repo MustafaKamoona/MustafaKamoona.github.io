@@ -1,131 +1,89 @@
-# MustafaKamoona.github.io
+# Mustafa A. Kamoona — Engineering & Research Website
 
-Source of the personal website of **Mustafa A. Kamoona**, published with GitHub Pages at
-<https://mustafakamoona.github.io/>.
+[![Website](https://img.shields.io/badge/website-mustafakamoona.github.io-0b6e6e)](https://mustafakamoona.github.io/)
+[![pages-build-deployment](https://github.com/MustafaKamoona/MustafaKamoona.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/MustafaKamoona/MustafaKamoona.github.io/actions/workflows/pages/pages-build-deployment)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0002--2873--6218-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-2873-6218)
+![Static site](https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-555)
 
-Plain static HTML, CSS and JavaScript. There is no framework and no build step for deployment: GitHub Pages serves the `main` branch directly.
+Source code of the personal website of **Mustafa A. Kamoona**, electrical engineer and Ph.D. researcher at
+Universidad de Sevilla. The site presents research on hybrid AC/DC distribution networks, power electronics,
+digital twins and intelligent control, a curated
+publication list, open-source software and datasets, professional engineering experience, and a set of
+interactive engineering tools.
 
-## Structure
+**Live site:** <https://mustafakamoona.github.io/>
 
-```text
-index.html            Home
-about.html            Biography, education
-research.html         Research interests, figure explorer, result charts, method comparisons
-publications.html     Publication list (rendered from data/publications.json), filter/search, overview charts
-software.html         Research project -> publication -> software -> dataset
-experience.html       Professional engineering background
-insights.html         Engineering explainers and comparison tables
-tools.html            Engineering Tools: Power & Control Calculators (five calculators)
-instrumentation.html  Oil & Gas Instrumentation Lab: overview, ISA-5.1 tags and symbols
-lab-signals.html      4–20 mA scaling, loop voltage budget, resistor conversion, NE43 diagnostics, troubleshooting
-lab-loop.html         Interactive 24 VDC two-wire loop simulator (build, wire, solve, save/export)
-lab-process.html      Pressure, temperature (Pt100/Pt1000), DP flow and hydrostatic level tools
-lab-control.html      Control valve command/characteristics and FOPDT + PI/PID simulator
-service.html          Peer review, membership, collaborations
-cv.html               CV (placeholder until a PDF is added)
-contact.html          Email, research profiles, social link
-privacy.html          Privacy information (no cookies; optional cookie-free analytics)
-data/
-  publications.json   Curated publication database (source of truth for publications.html)
-scripts/
-  orcid_sync.py       ORCID comparison / update / render tool (Python standard library only)
-  test_orcid_sync.py  Offline unit tests for the sync logic
-tests/
-  engcalc.test.html   Browser tests for the power & control calculators
-  make_reference.py   Generates tests/reference.json with NumPy/SciPy (independent references)
-  instcalc.test.html  Browser tests for the instrumentation library and the loop simulator
-  make_inst_reference.py  Generates tests/inst_reference.json (independent references)
-.github/workflows/
-  orcid-check.yml     Weekly read-only ORCID check (never commits)
-assets/
-  css/main.css        All styles (light/dark theme tokens at the top)
-  js/main.js          Navigation, theme, tabs, external-link safety net, publication filter, lightbox
-  js/charts.js        SVG charts (bar, stacked, line, donut); data in each chart's JSON block
-  js/engcalc.js       Calculation library for the Engineering Tools (pure functions)
-  js/tools.js         Engineering Tools user interface
-  js/instcalc.js      Instrumentation calculation library (pure functions)
-  js/lab.js           Instrumentation Lab forms and visualisations
-  js/loopsim.js       Loop simulator model, solver and JSON file format (pure functions)
-  js/loopsim-ui.js    Loop simulator SVG editor
-  js/analytics.js     Cloudflare Web Analytics loader (inactive until a token is added)
-  figures/            Figures from the author's open-access journal articles (WebP)
-  images/             Portrait, favicon, social card
-  icons/icons.svg     SVG icon sprite
-author1.jpg           Original portrait (optimised copies are in assets/images/)
-```
+## Features
 
-## Publications and ORCID
+- **Research portfolio** — research areas, an explorer for figures from open-access articles, and result charts
+  that use only values published in the cited articles, each with its source DOI.
+- **Publications** — curated list with search and filters, kept in step with the public ORCID record.
+- **Software & datasets** — links from research projects to their publications, code and data.
+- **Experience and service** — professional engineering background, IEEE membership, collaborations, and a
+  peer-review summary built from public ORCID records (aggregate counts per journal and year only).
+- **Light and dark themes**, keyboard navigation, responsive layouts and reduced-motion support.
 
-`data/publications.json` is the curated list; ORCID is used to *discover* new works.
+## Power & Control Tools
 
-```bash
-python scripts/orcid_sync.py check    # compare ORCID with the website (read-only)
-python scripts/orcid_sync.py update   # add verifiable new works, re-render the HTML
-python scripts/orcid_sync.py render   # re-render publications.html and counts after a manual edit
-```
+Browser-based calculators for balanced three-phase power, per-unit conversion, AC/DC voltage compliance,
+converter power and current, and PI controller analysis with a tuning assistant.
 
-A new ORCID work is added automatically only if it has a DOI, Crossref returns metadata for it, the
-Crossref author list includes Kamoona, and ORCID and Crossref agree on the type (journal article,
-conference paper or book chapter). Anything else goes to `data/orcid-review.json` for manual review and
-is not published. Software and datasets are ignored. After `update`, review the diff and commit it
-yourself. To link code or data to a new paper, add entries to its `links` list in the JSON and run `render`.
+## Oil & Gas Instrumentation Lab
 
-The workflow `.github/workflows/orcid-check.yml` runs every Monday, and can also be started by hand
-(Actions → *ORCID publication check* → *Run workflow*). It only reads ORCID: it never commits or deploys.
-If ORCID lists works that are not on the site, the run fails, GitHub notifies you, and the job summary lists them.
+An educational lab for field instrumentation and 4–20 mA loops:
 
-## Engineering Tools and Instrumentation Lab
+- **Device simulators** — pressure (PIT), temperature with Pt100 per IEC 60751 (TIT), DP flow with and without
+  square-root extraction (FIT), hydrostatic level with density effects (LIT), a control valve with positioner
+  (first-order response, dead band, fail-open/fail-closed) and a PLC/DCS analog input (ADC counts, scaling,
+  NAMUR NE43 alarms). Each simulator has fault injection, a live gauge and a trend.
+- **24 VDC loop builder** — wire a two-wire loop on screen in guided exercises or free mode. Each exercise is
+  checked against the circuit actually built, using a DC loop solver.
+- **Calibration & troubleshooting workbench** — five-point calibration assessment with tolerance and as-found
+  simulation, loop-check practice from field to DCS, and multiple-choice diagnosis cases.
+- **P&ID explorer** — an illustrative separator P&ID with selectable ISA-5.1 instrument tags.
+- **Calculators** — 4–20 mA scaling, loop voltage budget, NE43 diagnostics, pressure, temperature, flow and level
+  conversions, control-valve characteristics and an FOPDT process with PI/PID control.
 
-Calculations live in pure-function libraries (`engcalc.js`, `instcalc.js`, `loopsim.js`), separate from the user
-interface. To re-run the numerical tests:
+## Technologies
 
-```bash
-python tests/make_reference.py         # power & control references (needs numpy, scipy)
-python tests/make_inst_reference.py    # instrumentation references
-python -m http.server 8000             # then open in a browser:
-#   http://localhost:8000/tests/engcalc.test.html
-#   http://localhost:8000/tests/instcalc.test.html
-```
+Plain HTML, CSS and JavaScript with inline SVG graphics; no framework and no runtime dependencies. Hosted on
+GitHub Pages. Calculations are kept in pure-function libraries and tested in the browser against reference
+values generated independently with Python (NumPy/SciPy). Python standard-library scripts read the public ORCID
+API, and a weekly GitHub Actions workflow checks the publication list against ORCID.
 
-The loop simulator solves a single DC series loop (one supply, at most one two-wire transmitter) and reports
-unsupported topologies instead of approximating them. It is educational and does not certify intrinsic safety.
-Circuit files use the format `mk-instrument-loop` v1 and are validated strictly on import.
+## Limitations
 
-## Visitor analytics (Cloudflare Web Analytics)
+The engineering tools are for education and preliminary estimates. They are not a substitute for vendor data,
+applicable standards or a qualified engineer's review. The Instrumentation Lab does not assess intrinsic safety
+or SIL, does not size valves, does not simulate HART communication and does not reproduce any manufacturer's
+specifications. The loop builder solves a single DC series loop and reports unsupported circuits instead of
+approximating them. Peer-review figures are counts of public ORCID records, which are not the same as unique
+manuscripts.
 
-**Status: inactive until you add a token.** Every public page already loads `assets/js/analytics.js`.
+## Author profiles
 
-1. Create a free Cloudflare account (or sign in) at <https://dash.cloudflare.com>.
-2. Open **Analytics & Logs → Web Analytics** and choose **Add a site**.
-3. Enter the hostname `mustafakamoona.github.io` (no DNS change and no hosting move are needed).
-4. Cloudflare shows a JavaScript snippet containing `data-cf-beacon='{"token": "…"}'`. Copy only the token value.
-5. Paste it into `CF_TOKEN` in `assets/js/analytics.js`, then commit and push. The token is a public site identifier, not a secret.
-6. Visit the live site in a normal browser window (privacy signals such as Global Privacy Control or Do Not Track
-   switch the beacon off). Within a few minutes the Web Analytics dashboard should show the visit.
+[ORCID](https://orcid.org/0000-0002-2873-6218) ·
+[GitHub](https://github.com/MustafaKamoona) ·
+[Scopus](https://www.scopus.com/authid/detail.uri?authorId=58074007400) ·
+[IEEE Xplore](https://ieeexplore.ieee.org/author/559897141330748) ·
+[OpenAlex](https://openalex.org/A5130604963) ·
+[Semantic Scholar](https://www.semanticscholar.org/author/Mustafa-A.-Kamoona/2283156326)
 
-The private dashboard reports visits, page views, top pages, referrers, countries and browsers. Tool popularity is
-visible per page (`tools.html`, `lab-signals.html`, `lab-loop.html`, `lab-process.html`, `lab-control.html`).
-Cloudflare Web Analytics does not offer custom events, and nothing typed into the tools is sent.
+## Documentation
 
-## Editing notes
+| Document | Contents |
+| --- | --- |
+| [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Repository structure and editing conventions |
+| [docs/ORCID_SYNC.md](docs/ORCID_SYNC.md) | Publication and peer-review synchronisation with ORCID |
+| [docs/TESTING.md](docs/TESTING.md) | Test suites and checks |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Publishing with GitHub Pages |
+| [docs/ANALYTICS_SETUP.md](docs/ANALYTICS_SETUP.md) | Optional privacy-friendly visitor analytics |
+| [docs/ASSET_ATTRIBUTION.md](docs/ASSET_ATTRIBUTION.md) | Licences of photographs, figures and icons |
 
-- **Header and footer** are repeated in every page. When adding a page, copy an existing one and add the link to the `<nav>` in all pages.
-- **Publications**: edit `data/publications.json`, then run `python scripts/orcid_sync.py render`. Do not edit between the `PUBLIST` markers in `publications.html` by hand.
-- **Add a CV:** place the PDF at `assets/cv/Mustafa_A_Kamoona_CV.pdf` and replace the placeholder in `cv.html` with a download link.
-- **External links** should carry `target="_blank" rel="noopener noreferrer"`. `main.js` also adds these automatically to any external link that lacks them.
-- **Charts** must use values published in the cited article or its released dataset. Each chart shows a verification badge, a data table and its source DOI.
-
-## Figures and licences
-
-The figures in `assets/figures/` are reproduced unmodified from the author's open-access articles, with attribution and DOI in each caption. Multi-panel figures are shown as their original sub-panels.
-
-| Files | Source | Licence |
-| --- | --- | --- |
-| `access-2026-*` (Figs. 1, 2, 13) | IEEE Access, doi:10.1109/ACCESS.2026.3707637 | CC BY 4.0 |
-| `eng-2026-*` (Figs. 1–4, 8) | Eng (MDPI), doi:10.3390/eng7040147 | CC BY 4.0 |
-| `epsr-2026-*` (Figs. 1, 3, 5, 8) | Electric Power Systems Research, doi:10.1016/j.epsr.2026.113273 | CC BY |
-| `rie-2026-*` (Figs. 3, 5, 13, 14) | Results in Engineering, doi:10.1016/j.rineng.2026.113217 | CC BY-NC-ND (unmodified, non-commercial) |
-
-Brand icons come from [Simple Icons](https://simpleicons.org) (CC0); the trademarks belong to their owners.
+## License and attribution
 
 &copy; Mustafa A. Kamoona. All rights reserved unless stated otherwise.
+
+Third-party material keeps its own licence: instrument photographs from Wikimedia Commons (CC BY-SA / CC BY),
+figures from the author's open-access articles (CC BY or CC BY-NC-ND, reproduced unmodified) and brand icons from
+Simple Icons (CC0). Full details are in [docs/ASSET_ATTRIBUTION.md](docs/ASSET_ATTRIBUTION.md).

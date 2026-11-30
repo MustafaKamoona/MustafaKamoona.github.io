@@ -6,8 +6,8 @@
    - Respects "Global Privacy Control" and "Do Not Track" browser signals.
    - Page views only: no custom events, and nothing typed into the tools is ever sent.
    - Each Instrumentation Lab module is a separate page, so per-tool popularity is visible
-     as page views (tools.html, lab-signals.html, lab-loop.html, lab-process.html, lab-control.html).
-   Setup: see README.md, section "Visitor analytics". Privacy notice: privacy.html. */
+     as page views (tools.html and the lab-*.html pages).
+   Setup: see docs/ANALYTICS_SETUP.md. Privacy notice: privacy.html. */
 (function () {
   "use strict";
   var CF_TOKEN = "";   // <- paste the token from Cloudflare > Web Analytics > Manage site > JS snippet

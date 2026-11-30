@@ -75,7 +75,7 @@
     });
     [0, 4, 8, 12, 16, 20, 24].forEach(function (v) { s += '<line class="g-t" x1="' + x(v) + '" x2="' + x(v) + '" y1="38" y2="44"/><text x="' + x(v) + '" y="56" text-anchor="middle">' + v + "</text>"; });
     s += '<path class="g-ptr" d="M' + x(I) + ',20 l-7,-12 h14 z"/><text x="' + x(I) + '" y="7" text-anchor="middle" class="g-v">' + fmt(I, 2) + ' mA</text>';
-    return '<svg class="gauge" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Signal gauge: ' + fmt(I, 2) + ' mA on a 0 to 24 mA scale with NAMUR NE43 bands">' + s +
+    return '<svg class="gauge" viewBox="0 -10 ' + W + " " + (H + 10) + '" role="img" aria-label="Signal gauge: ' + fmt(I, 2) + ' mA on a 0 to 24 mA scale with NAMUR NE43 bands">' + s +
       '<text x="' + (W - r) + '" y="70" text-anchor="end" class="g-cap">mA · bands per NAMUR NE43 (default thresholds)</text></svg>';
   }
 

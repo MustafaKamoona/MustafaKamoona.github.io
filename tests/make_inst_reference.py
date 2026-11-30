@@ -168,6 +168,43 @@ Rsum5 = 250 + 500 / 1000 * 36.7 * 2
 loop["hart"] = {"Rsum": Rsum5, "I": 4 + 16 * 0.75, "Vtx": 24 - (4 + 16 * 0.75) / 1000 * Rsum5}
 ref["loop"] = loop
 
+
+# ---------------------------------------------------------------- Phase 4: device models, AI module, calibration, loop check, valve dynamics
+p4 = {}
+p4["ai"] = []
+for I, R, lo, hi, mn, mx, eLo, eHi in [(12, 250, 0, 32000, -2000, 34000, 0, 10), (4, 250, 0, 32000, -2000, 34000, 0, 10), (20, 250, 0, 32000, -2000, 34000, 0, 10),
+                                        (7.3, 250, 6400, 32000, 0, 32767, -50, 150), (22.5, 250, 0, 27648, -4864, 32511, 0, 100), (0.0, 250, 0, 32000, -2000, 34000, 0, 10)]:
+    exact = lo + (I - 4) / 16 * (hi - lo)
+    counts = math.floor(exact + 0.5)                   # half-up, like Math.round (no .5 cases are used)
+    clv = min(mx, max(mn, counts))
+    p4["ai"].append({"in": dict(I=I, R=R, rawLo=lo, rawHi=hi, rawMin=mn, rawMax=mx, euLo=eLo, euHi=eHi), "V": I / 1000 * R, "counts": clv,
+                     "eu": eLo + (clv - lo) / (hi - lo) * (eHi - eLo), "clipped": clv != counts})
+pts = [0, 25, 50, 75, 100]
+meas = [4.02, 8.05, 11.96, 16.10, 20.03]
+p4["cal"] = {"lrv": 0, "urv": 10, "tol": 0.5, "rows": [{"pct": q, "pv": q / 10, "Iexp": 4 + 16 * q / 100, "errPct": (m - (4 + 16 * q / 100)) / 16 * 100,
+                                                         "pass": abs((m - (4 + 16 * q / 100)) / 16 * 100) <= 0.5} for q, m in zip(pts, meas)], "meas": meas}
+p4["asfound"] = [{"pct": q, "z": 0.4, "s": -1.0, "I": 4 + 16 * (q / 100 * (1 - 0.01) + 0.004)} for q in pts]
+p4["loopcheck"] = [{"in": dict(I=12, txLrv=0, txUrv=10, aiLrv=0, aiUrv=10, tolPct=0.5, observed=5.03), "dcs": 5.0, "field": 5.0, "diffPct": 0.3, "pass": True},
+                   {"in": dict(I=12, txLrv=0, txUrv=10, aiLrv=0, aiUrv=16, tolPct=0.5, observed=8.0), "dcs": 8.0, "field": 5.0, "diffPct": 0.0, "pass": True},
+                   {"in": dict(I=16, txLrv=-50, txUrv=150, aiLrv=-50, aiUrv=150, tolPct=0.25, observed=101.2), "dcs": 100.0, "field": 100.0, "diffPct": 0.6, "pass": False}]
+tau, dt = 2.0, 0.1
+p4["valve"] = [{"n": n, "x": 60 * (1 - math.exp(-n * dt / tau))} for n in (1, 10, 30, 100)]
+p4["tit"] = [{"t": t, "R": r_pt(t), "I": 4 + 16 * (t + 50) / 200} for t in (-50, -20, 0, 60, 150)]
+p4["fit"] = []
+for q in (0, 50, 125, 200, 250):
+    r = q / 250
+    p4["fit"].append({"q": q, "dp": 250 * r * r, "Idp": 4 + 16 * r * r, "Isqrt": 4 + 16 * r,
+                      "ok": q, "missing": 250 * r * r, "double": 250 * math.sqrt(r)})
+p4["lit"] = []
+for h, ra, rc in [(2.5, 1000, 1000), (2.5, 850, 1000), (4.0, 1050, 1000), (0.0, 900, 900)]:
+    urv = rc * g * 5
+    dp = ra * g * h
+    I = 4 + 16 * dp / urv
+    p4["lit"].append({"h": h, "ra": ra, "rc": rc, "dp": dp, "I": I, "ind": (I - 4) / 16 * 5})
+p4["loop"] = {"tRTD60": r_pt(60), "flowI150": 4 + 16 * (150 / 250) ** 2, "ex2V": (4 + 16 * 0.7) / 1000 * 250,
+              "ex4Vneeded": 12 + 0.0205 * 710 + 0.9}
+ref["p4"] = p4
+
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "inst_reference.json")
 with open(out, "w", encoding="utf-8", newline="\n") as f:
     json.dump(ref, f, indent=1, ensure_ascii=False)

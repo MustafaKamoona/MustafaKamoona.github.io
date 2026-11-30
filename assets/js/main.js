@@ -114,6 +114,14 @@
     window.addEventListener("hashchange", fromHash);
   });
 
+  /* ---- pause/play for explanatory animations ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hero-pause]"), function (b) {
+    b.addEventListener("click", function () {
+      var host = b.closest(".flow-hero"), paused = host.classList.toggle("paused");
+      b.setAttribute("aria-pressed", paused ? "true" : "false"); b.textContent = paused ? "Play animation" : "Pause animation";
+    });
+  });
+
   /* ---- publication filter ---- */
   var list = document.getElementById("pub-list");
   if (list) {

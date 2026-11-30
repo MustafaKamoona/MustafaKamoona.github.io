@@ -197,6 +197,117 @@
   var dirty = L.parse(JSON.stringify({ format: L.FORMAT, version: 1, components: [{ id: "a", type: "psu", x: 1, y: 1, params: { tag: "<img src=x onerror=alert(1)>" } }], wires: [] }));
   check("markup stripped from tags", /[<>]/.test(dirty.components[0].params.tag), false);
 
+
+  /* ================== Phase 4: device models, AI module, calibration, loop check, valve dynamics ================== */
+  var P4 = ref.p4;
+  P4.ai.forEach(function (c, i) {
+    var r = X.aiModule(c.in);
+    check("AI module " + i + " voltage", r.V, c.V); check("AI module " + i + " counts", r.counts, c.counts, 0, 0);
+    check("AI module " + i + " EU", r.eu, c.eu); check("AI module " + i + " clipped flag", r.clipped, c.clipped);
+  });
+  var aiAlarm = X.aiModule({ I: 19.5, R: 250, rawLo: 0, rawHi: 32000, rawMin: -2000, rawMax: 34000, euLo: 0, euHi: 10, alarms: { L: 2, H: 9, HH: 9.5 } });
+  check("AI module HH alarm", aiAlarm.alarms.join(","), "HH");
+  check("AI module open-circuit flagged as signal fault", X.aiModule({ I: 0, R: 250, rawLo: 0, rawHi: 32000, rawMin: -2000, rawMax: 34000, euLo: 0, euHi: 10 }).signalFault, true);
+  throws("AI module inverted counts", function () { X.aiModule({ I: 12, R: 250, rawLo: 100, rawHi: 0, rawMin: 0, rawMax: 200, euLo: 0, euHi: 1 }); });
+  var cal = X.calibration(P4.cal.lrv, P4.cal.urv, P4.cal.rows.map(function (r, i) { return { pct: r.pct, measured: P4.cal.meas[i] }; }), P4.cal.tol);
+  P4.cal.rows.forEach(function (r, i) {
+    check("calibration " + r.pct + " % expected mA", cal.rows[i].Iexp, r.Iexp); check("calibration " + r.pct + " % PV", cal.rows[i].pv, r.pv);
+    check("calibration " + r.pct + " % error % span", cal.rows[i].errPct, r.errPct, 1e-9, 1e-9); check("calibration " + r.pct + " % pass", cal.rows[i].pass, r.pass);
+  });
+  check("calibration overall result (one point out of tolerance)", cal.pass, false);
+  check("calibration incomplete when a point is missing", X.calibration(0, 10, [{ pct: 0, measured: 4 }, { pct: 50 }], 0.5).complete, false);
+  P4.asfound.forEach(function (c) { check("as-found output @ " + c.pct + " %", X.asFound(c.pct, c.z, c.s), c.I); });
+  throws("calibration zero tolerance", function () { X.calibration(0, 10, [{ pct: 0 }, { pct: 100 }], 0); });
+  P4.loopcheck.forEach(function (c, i) {
+    var r = X.loopCheck(c.in);
+    check("loop check " + i + " DCS expected", r.dcsExpected, c.dcs); check("loop check " + i + " field value", r.fieldPv, c.field);
+    check("loop check " + i + " difference % span", r.diffPct, c.diffPct, 1e-9, 1e-9); check("loop check " + i + " pass", r.pass, c.pass);
+  });
+  check("loop check flags range mismatch", X.loopCheck(P4.loopcheck[1].in).rangesMatch, false);
+  var x = 0, n = 0;
+  P4.valve.forEach(function (c) { while (n < c.n) { x = X.valveStep(x, 60, 0.1, 2, 0); n++; } check("valve first-order travel after " + c.n + " steps", x, c.x, 1e-12, 1e-12); });
+  check("valve dead band holds position", X.valveStep(40, 40.5, 0.1, 2, 1), 40);
+  check("valve moves once error exceeds dead band", X.valveStep(40, 42, 0.1, 2, 1) > 40, true);
+  P4.tit.forEach(function (c) { var r = X.titModel(c.t, -50, 150); check("TIT R(" + c.t + " °C)", r.R, c.R, 1e-12, 1e-9); check("TIT mA @ " + c.t + " °C", r.I, c.I); });
+  P4.fit.forEach(function (c) {
+    var a = X.fitModel(c.q, 250, 250, "dp", true, 0), b = X.fitModel(c.q, 250, 250, "dp", false, 0), d = X.fitModel(c.q, 250, 250, "sqrt", true, 0), e = X.fitModel(c.q, 250, 250, "sqrt", false, 0);
+    check("FIT DP @ " + c.q, a.dp, c.dp); check("FIT mA (DP output) @ " + c.q, a.I, c.Idp); check("FIT mA (√ output) @ " + c.q, d.I, c.Isqrt);
+    check("FIT DCS flow, extraction once @ " + c.q, a.dcsFlow, c.ok, 1e-9, 1e-9); check("FIT DCS flow, extraction missing @ " + c.q, b.dcsFlow, c.missing, 1e-9, 1e-9);
+    check("FIT DCS flow, extraction twice @ " + c.q, d.dcsFlow, c.double, 1e-9, 1e-9); check("FIT √ transmitter, linear DCS @ " + c.q, e.dcsFlow, c.ok, 1e-9, 1e-9);
+  });
+  check("FIT configuration flags", [X.fitModel(100, 250, 250, "dp", false).issue, X.fitModel(100, 250, 250, "sqrt", true).issue, X.fitModel(100, 250, 250, "dp", true).issue].join(","), "missing,double,");
+  P4.lit.forEach(function (c) {
+    var r = X.litModel(c.h, 5, c.ra, c.rc);
+    check("LIT DP h=" + c.h + " ρ=" + c.ra + "/" + c.rc, r.dp, c.dp, 1e-12, 1e-9); check("LIT mA h=" + c.h + " ρ=" + c.ra + "/" + c.rc, r.I, c.I);
+    check("LIT indicated level h=" + c.h + " ρ=" + c.ra + "/" + c.rc, r.indicated, c.ind, 1e-12, 1e-12);
+  });
+  check("PIT model 0–10 bar @ 7.5", X.pitModel(7.5, 0, 10).I, 16);
+
+  /* ================== Phase 4: loop solver extensions, exercises, import compatibility ================== */
+  function sv(kind, mod) {
+    var v = L.variant(kind), c = L.examples.correct();
+    c.components.forEach(function (x) { if (x.id === "tx") x.params = Object.assign({}, x.params, v.tx); if (x.id === "ai") x.params = Object.assign({}, x.params, v.ai); });
+    if (mod) mod(c); return L.solve(c);
+  }
+  var tR = sv("T"); check("TIT variant: RTD resistance reading", tR.readings.tx.R, P4.loop.tRTD60, 1e-12, 1e-9); check("TIT variant: AI reads 60 °C", tR.readings.ai.pv, 60, 1e-9, 1e-9);
+  var fR = sv("F"); check("FIT variant: DP-output current", fR.I, P4.loop.flowI150); check("FIT variant: AI extracts √ → 150 m³/h", fR.readings.ai.pv, 150, 1e-9, 1e-9); hasNot("FIT variant", fR, "EXTRACTION_MISSING");
+  has("FIT without DCS extraction", sv("F", function (c) { c.components[2].params.extract = false; }), "EXTRACTION_MISSING");
+  has("linear PIT with DCS extraction", sv("P", function (c) { c.components[2].params.extract = true; }), "EXTRACTION_DOUBLE");
+  var la = sv("P", function (c) { c.components[1].params.alarm = "low"; });
+  check("transmitter low alarm drives 3.6 mA", la.I, 3.6); has("transmitter low alarm", la, "TX_ALARM"); check("AI diagnoses NE43 low failure", la.readings.ai.diagnosis.category, "failLow");
+  check("transmitter high alarm drives 21 mA", sv("P", function (c) { c.components[1].params.alarm = "high"; }).I, 21);
+  var LV = sv("L"); check("LIT variant: AI reads 2.5 m", LV.readings.ai.pv, 2.5, 1e-9, 1e-9);
+  // Phase 3 circuit files (without the new optional parameters) still import and solve identically
+  var p3 = JSON.stringify({ format: "mk-instrument-loop", version: 1, title: "phase3", components: [
+      { id: "psu", type: "psu", x: 120, y: 300, params: { tag: "PSU-1", V: 24 } },
+      { id: "tx", type: "tx", x: 460, y: 110, params: { tag: "PIT-101", kind: "P", lrv: 0, urv: 10, unit: "bar", pv: 5, vmin: 10.5, vmax: 42, satLow: 3.8, satHigh: 20.5, hart: false } },
+      { id: "ai", type: "ai", x: 780, y: 300, params: { tag: "PLC AI-01", system: "PLC", R: 250, lrv: 0, urv: 10, unit: "bar" } } ],
+    wires: [ { id: "w1", from: { c: "psu", t: "p" }, to: { c: "tx", t: "p" } }, { id: "w2", from: { c: "tx", t: "n" }, to: { c: "ai", t: "p" } }, { id: "w3", from: { c: "ai", t: "n" }, to: { c: "psu", t: "n" } } ] });
+  var p3c = L.parse(p3); check("Phase 3 file: defaults for new parameters", p3c.components[1].params.output + "/" + p3c.components[1].params.alarm + "/" + p3c.components[2].params.extract, "linear/none/false");
+  check("Phase 3 file: same loop current", L.solve(p3c).I, 12);
+
+  var EX = {}; L.exercises.forEach(function (e) { EX[e.id] = e; });
+  function wire(c, a, at, b, bt) { c.wires.push({ from: { c: a, t: at }, to: { c: b, t: bt } }); return c; }
+  ["P", "T", "F", "L"].forEach(function (k) {
+    var c0 = EX.build.initial(k); check("Ex1 (" + k + ") fails before wiring", EX.build.check(c0).pass, false);
+    var ok = wire(wire(wire(EX.build.initial(k), "psu", "p", "tx", "p"), "tx", "n", "ai", "p"), "ai", "n", "psu", "n");
+    check("Ex1 (" + k + ") passes when correctly wired", EX.build.check(ok).pass, true);
+    var rev = wire(wire(wire(EX.build.initial(k), "psu", "p", "tx", "n"), "tx", "p", "ai", "p"), "ai", "n", "psu", "n");
+    check("Ex1 (" + k + ") fails with reversed transmitter", EX.build.check(rev).pass, false);
+    var part = wire(wire(EX.build.initial(k), "psu", "p", "tx", "p"), "tx", "n", "ai", "p");
+    check("Ex1 (" + k + ") fails with a missing return wire", EX.build.check(part).pass, false);
+    var skipAi = wire(wire(EX.build.initial(k), "psu", "p", "tx", "p"), "tx", "n", "psu", "n");
+    check("Ex1 (" + k + ") fails when the AI is bypassed", EX.build.check(skipAi).pass, false);
+  });
+  var e2 = EX.voltage.initial(); check("Ex2 fails before connecting the meter", EX.voltage.check(e2, P4.loop.ex2V).pass, false);
+  var e2ok = wire(wire(EX.voltage.initial(), "dmm", "p", "ai", "p"), "dmm", "n", "ai", "n");
+  check("Ex2 passes with meter across AI and correct answer", EX.voltage.check(e2ok, P4.loop.ex2V).pass, true);
+  check("Ex2 fails with a wrong answer", EX.voltage.check(e2ok, 3.0).pass, false);
+  var e2rev = wire(wire(EX.voltage.initial(), "dmm", "n", "ai", "p"), "dmm", "p", "ai", "n");
+  check("Ex2 fails with reversed meter leads", EX.voltage.check(e2rev, P4.loop.ex2V).pass, false);
+  var e2tx = wire(wire(EX.voltage.initial(), "dmm", "p", "tx", "p"), "dmm", "n", "tx", "n");
+  check("Ex2 fails with meter across the transmitter instead", EX.voltage.check(e2tx, P4.loop.ex2V).pass, false);
+  check("Ex3 fails initially", EX.open.check(EX.open.initial()).pass, false);
+  check("Ex3 passes after adding the missing wire", EX.open.check(wire(EX.open.initial(), "tx", "n", "ai", "p")).pass, true);
+  check("Ex3 fails if the AI is bypassed instead", EX.open.check(wire(EX.open.initial(), "tx", "n", "psu", "n")).pass, false);
+  check("Ex4 fails initially", EX.lowv.check(EX.lowv.initial()).pass, false);
+  var e4 = EX.lowv.initial(); e4.components.forEach(function (x) { if (x.type === "psu") x.params.V = 28; });
+  check("Ex4 passes with a 28 V supply (needs " + P4.loop.ex4Vneeded.toFixed(3) + " V)", EX.lowv.check(e4).pass, true);
+  var e4b = EX.lowv.initial(); e4b.components.forEach(function (x) { if (x.type === "psu") x.params.V = 27; });
+  check("Ex4 still fails at 27 V", EX.lowv.check(e4b).pass, false);
+  var e4c = EX.lowv.initial(); e4c.components = e4c.components.filter(function (x) { return x.type !== "iso"; });
+  e4c.wires = e4c.wires.filter(function (w) { return w.from.c !== "bar" && w.to.c !== "bar"; }); wire(e4c, "psu", "p", "tx", "p");
+  check("Ex4 fails if the barrier is removed", EX.lowv.check(e4c).pass, false);
+  var e4d = EX.lowv.initial(); e4d.components.forEach(function (x) { if (x.type === "cable") x.params.length = 10; });
+  check("Ex4 fails if the cable is shortened", EX.lowv.check(e4d).pass, false);
+  check("Ex5 fails initially", EX.range.check(EX.range.initial()).pass, false);
+  var e5 = EX.range.initial(); e5.components.forEach(function (x) { if (x.id === "ai") x.params.urv = 10; });
+  check("Ex5 passes after correcting the AI range", EX.range.check(e5).pass, true);
+  var e5b = EX.range.initial(); e5b.components.forEach(function (x) { if (x.id === "tx") x.params.urv = 16; });
+  check("Ex5 fails if the transmitter is re-ranged instead", EX.range.check(e5b).pass, false);
+
+  var fresh = L.examples.correct();
+  check("examples are not altered by exercise set-ups (regression)", fresh.components[1].params.pv + "/" + fresh.components[2].params.urv, "5/10");
   document.getElementById("summary").innerHTML = '<b class="' + (fail ? "fail" : "pass") + '">' + pass + " passed, " + fail + " failed</b>";
   window.__testResults = { pass: pass, fail: fail, failures: failures };
 })();

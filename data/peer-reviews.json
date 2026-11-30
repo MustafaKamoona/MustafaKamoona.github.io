@@ -1,0 +1,155 @@
+{
+  "orcid": "0000-0002-2873-6218",
+  "retrieved": "2026-11-30",
+  "records": 49,
+  "lowerBound": 41,
+  "journals": 12,
+  "yearRange": [
+    2023,
+    2026
+  ],
+  "perYear": [
+    {
+      "year": 2023,
+      "records": 2,
+      "lowerBound": 2
+    },
+    {
+      "year": 2024,
+      "records": 8,
+      "lowerBound": 5
+    },
+    {
+      "year": 2025,
+      "records": 1,
+      "lowerBound": 1
+    },
+    {
+      "year": 2026,
+      "records": 38,
+      "lowerBound": 33
+    }
+  ],
+  "roles": {
+    "reviewer": 49
+  },
+  "types": {
+    "review": 49
+  },
+  "sources": {
+    "publisher": 34,
+    "webOfScience": 15
+  },
+  "byJournal": [
+    {
+      "journal": "International Journal of Electrical Power & Energy Systems",
+      "organisation": "Elsevier, Inc.",
+      "records": 10,
+      "lowerBound": 9,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Soft Computing",
+      "organisation": "Springer Nature",
+      "records": 7,
+      "lowerBound": 4,
+      "years": [
+        2024
+      ]
+    },
+    {
+      "journal": "Electric Power Systems Research",
+      "organisation": "Elsevier, Inc.",
+      "records": 6,
+      "lowerBound": 5,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Applied Energy",
+      "organisation": "Elsevier, Inc.",
+      "records": 5,
+      "lowerBound": 4,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Journal of Energy Engineering",
+      "organisation": "American Society of Civil Engineers",
+      "records": 5,
+      "lowerBound": 3,
+      "years": [
+        2025,
+        2026
+      ]
+    },
+    {
+      "journal": "Results in Engineering",
+      "organisation": "Elsevier, Inc.",
+      "records": 4,
+      "lowerBound": 4,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Engineering Applications of Artificial Intelligence",
+      "organisation": "Elsevier, Inc.",
+      "records": 3,
+      "lowerBound": 3,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Journal of Energy Storage",
+      "organisation": "Elsevier, Inc.",
+      "records": 3,
+      "lowerBound": 3,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "International Journal of Renewable Energy Research",
+      "organisation": "Gazi University",
+      "records": 2,
+      "lowerBound": 2,
+      "years": [
+        2023
+      ]
+    },
+    {
+      "journal": "Journal of Advances in Mathematics and Computer Science",
+      "organisation": "Sciencedomain International",
+      "records": 2,
+      "lowerBound": 2,
+      "years": [
+        2024,
+        2026
+      ]
+    },
+    {
+      "journal": "Computers Materials & Continua",
+      "organisation": "Tech Science Press",
+      "records": 1,
+      "lowerBound": 1,
+      "years": [
+        2026
+      ]
+    },
+    {
+      "journal": "Proceedings of the Institution of Mechanical Engineers Part A Journal of Power and Energy",
+      "organisation": "SAGE Publishing",
+      "records": 1,
+      "lowerBound": 1,
+      "years": [
+        2026
+      ]
+    }
+  ]
+}

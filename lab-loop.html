@@ -45,17 +45,39 @@
 </section>
 <main id="main">
 <div class="wrap"><nav class="tool-switch" aria-label="Engineering tools sections"><a href="tools.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Power &amp; Control Calculators</span></a><a href="instrumentation.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>Oil &amp; Gas Instrumentation Lab</span></a></nav></div>
-<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html">Overview &amp; symbols</a><a href="lab-signals.html">4–20 mA &amp; troubleshooting</a><a href="lab-loop.html" aria-current="page">Loop simulator</a><a href="lab-process.html">Pressure · temperature · flow · level</a><a href="lab-control.html">Valves &amp; process control</a></nav></div>
+<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html">Start here</a><a href="lab-sims.html">Device simulators</a><a href="lab-loop.html" aria-current="page">Loop builder</a><a href="lab-workbench.html">Calibration &amp; troubleshooting</a><a href="lab-pid-explorer.html">P&amp;ID explorer</a><a href="lab-signals.html">4–20 mA calculators</a><a href="lab-process.html">Process calculators</a><a href="lab-control.html">Valves &amp; PID</a></nav></div>
 <section class="section">
   <div class="wrap">
     <div class="note-box safety"><b>Educational simulator.</b> It solves one DC series loop with a two-wire current-output transmitter model. It is not a SPICE simulator, does not model HART communication or dynamic behaviour, and cannot certify intrinsic safety or field installations.</div>
 
     <div class="ls" id="loopsim">
+      <div class="ls-modes" role="group" aria-label="Simulator mode">
+        <button type="button" class="btn sm" data-mode-btn="guided" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-book"></use></svg> Guided exercises</button>
+        <button type="button" class="btn sm" data-mode-btn="free" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-tools"></use></svg> Free builder</button>
+      </div>
+      <section class="ls-guided" id="ls-guided" hidden aria-label="Guided exercise">
+        <div class="lg-top">
+          <label class="field"><span class="flabel">Exercise</span><select data-exercise></select></label>
+          <label class="field" data-inst-wrap><span class="flabel">Instrument</span><select data-instrument>
+            <option value="P">PIT: pressure transmitter</option><option value="T">TIT: temperature transmitter (Pt100)</option>
+            <option value="F">FIT: DP flow transmitter (DCS √ extraction)</option><option value="L">LIT: level transmitter</option></select></label>
+          <div class="btn-row"><button type="button" class="btn sm primary" data-start>Start exercise</button><button type="button" class="btn sm" data-reset-ex>Reset exercise</button></div>
+        </div>
+        <div class="lg-body">
+          <div><h3>Objective</h3><p data-objective></p><h3>Steps</h3><ol class="steps" data-steps></ol>
+            <div class="lg-answer" data-answer-wrap hidden><label class="field"><span class="flabel" data-answer-label></span><input type="number" step="any" data-answer></label></div>
+            <button type="button" class="btn primary" data-check>Check my circuit</button></div>
+          <div><h3>Progress</h3><div data-progress class="lg-progress"><p class="hint">Start the exercise to see live progress for each requirement.</p></div><div data-result aria-live="polite"></div></div>
+        </div>
+      </section>
       <div class="ls-toolbar" role="toolbar" aria-label="Simulator tools">
         <div class="ls-palette" aria-label="Add component">
           <span class="ls-lbl">Add</span>
           <button class="btn sm" type="button" data-add="psu">+ 24 V supply</button>
-          <button class="btn sm" type="button" data-add="tx">+ Transmitter</button>
+          <button class="btn sm" type="button" data-add="tx:P">+ PIT</button>
+          <button class="btn sm" type="button" data-add="tx:T">+ TIT</button>
+          <button class="btn sm" type="button" data-add="tx:F">+ FIT</button>
+          <button class="btn sm" type="button" data-add="tx:L">+ LIT</button>
           <button class="btn sm" type="button" data-add="ai">+ AI (PLC/DCS)</button>
           <button class="btn sm" type="button" data-add="res">+ Resistor</button>
           <button class="btn sm" type="button" data-add="cable">+ Cable</button>
@@ -97,6 +119,7 @@
     <div class="grid c2" style="margin-top:28px">
       <details class="method" open><summary>How to use</summary>
         <ul>
+          <li><b>New to loops?</b> Choose <b>Guided exercises</b>: pick an exercise and an instrument, build or repair the circuit, then press <b>Check</b>. The check inspects your actual connections and parameters.</li>
           <li><b>Add</b> components from the toolbar and <b>drag</b> them into place (touch works too).</li>
           <li><b>Wire:</b> click or tap a terminal, then another terminal. Current must enter each device at its <b>+</b> terminal.</li>
           <li><b>Select</b> a component to edit its parameters (supply voltage, transmitter range and process value, resistances, cable length…). Select a wire to delete it.</li>
@@ -107,6 +130,7 @@
       <details class="method" open><summary>Model &amp; assumptions</summary>
         <ul>
           <li><b>Topology:</b> one supply and at most one two-wire transmitter in a single series loop. Branches, several supplies or several transmitters are reported instead of being solved.</li>
+          <li><b>Transmitter variants:</b> PIT and LIT are linear; TIT also reports the Pt100 resistance (IEC 60751) at the process temperature; FIT sends differential pressure (I = 4 + 16·(Q/Q<sub>max</sub>)²), so the AI must apply square-root extraction once. A fault/alarm state drives the configured failure current (e.g. NE43 3.6 or 21 mA).</li>
           <li><b>Transmitter:</b> drives I = 4 + 16 · (PV − LRV)/(URV − LRV), limited to its saturation levels, as long as its terminal voltage is at least V<sub>min</sub>. Otherwise the loop limits the current to (V − drops − V<sub>min</sub>)/R and the reading is wrong. Reverse connection is assumed to block current (reverse-polarity protection).</li>
           <li><b>Cable:</b> one element representing the round-trip resistance of both conductors. <b>Barrier/isolator:</b> fixed drop plus series resistance (educational only).</li>
           <li><b>Meters:</b> ideal voltmeter (no current); ammeter with an optional burden resistance, which must be in series.</li>

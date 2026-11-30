@@ -277,12 +277,112 @@
     return out;
   }
 
+  /* ================================================================ PLC / DCS analog input (educational model) */
+  // Linear ADC representation: counts = rawLo + (I - 4)/16 * (rawHi - rawLo), rounded and clamped to [rawMin, rawMax].
+  // The count range is a configurable example, not a vendor specification.
+  function aiModule(o) {
+    var I = +o.I, R = +o.R, rawLo = +o.rawLo, rawHi = +o.rawHi, rawMin = +o.rawMin, rawMax = +o.rawMax, euLo = +o.euLo, euHi = +o.euHi;
+    need(fin(I, R, rawLo, rawHi, rawMin, rawMax, euLo, euHi), "Enter numeric values for all fields.");
+    need(I >= 0 && I <= 30, "Input current must be between 0 and 30 mA.");
+    need(R >= 0, "Input resistance cannot be negative.");
+    need(rawHi > rawLo && rawMin <= rawLo && rawMax >= rawHi, "Counts must satisfy min ≤ count at 4 mA < count at 20 mA ≤ max.");
+    need(euHi !== euLo, "Engineering range cannot be zero.");
+    var exact = rawLo + (I - 4) / 16 * (rawHi - rawLo), counts = Math.round(exact), clamped = Math.min(rawMax, Math.max(rawMin, counts));
+    var eu = euLo + (clamped - rawLo) / (rawHi - rawLo) * (euHi - euLo);
+    var out = { V: I / 1000 * R, counts: clamped, countsExact: exact, clipped: clamped !== counts, eu: eu, pct: (I - 4) / 16 * 100,
+                resolution: (euHi - euLo) / (rawHi - rawLo), diagnosis: diagnose(I) };
+    var al = o.alarms || {}, act = [];
+    if (fin(al.LL) && eu <= al.LL) act.push("LL"); else if (fin(al.L) && eu <= al.L) act.push("L");
+    if (fin(al.HH) && eu >= al.HH) act.push("HH"); else if (fin(al.H) && eu >= al.H) act.push("H");
+    out.alarms = act;
+    out.signalFault = out.diagnosis.severity === "bad";
+    return out;
+  }
+
+  /* ================================================================ calibration & loop check */
+  // Five-point (or n-point) calibration assessment of a linear 4–20 mA transmitter.
+  // error % of span = (I_measured - I_expected) / 16 mA * 100
+  function calibration(lrv, urv, points, tolPct) {
+    need(fin(lrv, urv) && lrv !== urv, "Enter different, numeric LRV and URV.");
+    need(fin(tolPct) && tolPct > 0, "Tolerance must be a positive percentage of span.");
+    need(Array.isArray(points) && points.length >= 2, "At least two test points are required.");
+    var rows = points.map(function (p) {
+      need(fin(p.pct), "Each point needs a percentage of span.");
+      var Iexp = 4 + 16 * p.pct / 100, pv = lrv + (urv - lrv) * p.pct / 100;
+      var has = fin(p.measured), err = has ? (p.measured - Iexp) / 16 * 100 : NaN;
+      return { pct: p.pct, pv: pv, Iexp: Iexp, measured: has ? p.measured : null, errMA: has ? p.measured - Iexp : NaN, errPct: err,
+               pass: has ? Math.abs(err) <= tolPct + 1e-12 : null };
+    });
+    var done = rows.filter(function (r) { return r.measured !== null; });
+    var maxErr = done.reduce(function (m, r) { return Math.max(m, Math.abs(r.errPct)); }, 0);
+    return { rows: rows, maxAbsErrPct: done.length ? maxErr : NaN, complete: done.length === rows.length,
+             pass: done.length === rows.length ? done.every(function (r) { return r.pass; }) : null };
+  }
+  // simulated "as-found" output of a transmitter with zero and span errors (both in % of span):
+  // I = 4 + 16 * (pct/100 * (1 + spanErr/100) + zeroErr/100)
+  function asFound(pct, zeroErrPct, spanErrPct) {
+    need(fin(pct, zeroErrPct, spanErrPct), "Enter numeric values.");
+    return 4 + 16 * (pct / 100 * (1 + spanErrPct / 100) + zeroErrPct / 100);
+  }
+  // Loop check: inject a current, compare the expected AI value with the observed DCS value.
+  function loopCheck(o) {
+    var I = +o.I, txLrv = +o.txLrv, txUrv = +o.txUrv, aiLrv = +o.aiLrv, aiUrv = +o.aiUrv, tol = +o.tolPct, obs = o.observed === "" || o.observed === undefined ? NaN : +o.observed;
+    need(fin(I, txLrv, txUrv, aiLrv, aiUrv, tol) && I >= 0 && tol > 0, "Enter numeric values (current ≥ 0, tolerance > 0).");
+    need(txLrv !== txUrv && aiLrv !== aiUrv, "Ranges cannot have zero span.");
+    var frac = (I - 4) / 16, fieldPv = txLrv + frac * (txUrv - txLrv), dcsExp = aiLrv + frac * (aiUrv - aiLrv);
+    var out = { pct: frac * 100, fieldPv: fieldPv, dcsExpected: dcsExp, rangesMatch: txLrv === aiLrv && txUrv === aiUrv, diagnosis: diagnose(I) };
+    if (fin(obs)) {
+      out.diff = obs - dcsExp; out.diffPct = out.diff / (aiUrv - aiLrv) * 100; out.pass = Math.abs(out.diffPct) <= tol + 1e-12;
+      out.diffFromField = obs - fieldPv;
+    }
+    return out;
+  }
+
+  /* ================================================================ valve travel dynamics (educational) */
+  // First-order actuator response towards the commanded travel, with a dead band that models stiction:
+  // the stem only moves when |command - actual| exceeds the dead band. a = exp(-dt/tau).
+  function valveStep(actual, command, dt, tau, deadband) {
+    need(fin(actual, command, dt, tau) && dt > 0 && tau > 0, "Invalid valve dynamics parameters.");
+    deadband = fin(deadband) ? Math.max(0, deadband) : 0;
+    if (Math.abs(command - actual) <= deadband) return actual;
+    var a = Math.exp(-dt / tau);
+    return command + (actual - command) * a;
+  }
+
+  /* ================================================================ device process models (reuse the functions above) */
+  function pitModel(p, lrv, urv) { var r = pvToCurrent(p, lrv, urv); return { pv: p, I: r.I, pct: r.pct, outside: r.outside }; }
+  function titModel(t, lrv, urv, R0) {
+    var R = rtdResistance(t, R0 || 100), r = pvToCurrent(t, lrv, urv);
+    return { t: t, R: R, I: r.I, pct: r.pct, outside: r.outside };
+  }
+  // DP flow: dp = dpMax (Q/Qmax)^2 at constant density. txMode "dp": transmitter sends DP (linear in DP);
+  // "sqrt": transmitter extracts the square root. dcsExtract: the DCS applies square-root extraction.
+  function fitModel(q, qMax, dpMax, txMode, dcsExtract, cutoffPct) {
+    var f = flowToDp(q, dpMax, qMax), I = txMode === "sqrt" ? 4 + 16 * q / qMax : 4 + 16 * f.dp / dpMax;
+    var frac = (I - 4) / 16, shown;
+    if (dcsExtract) { var s = sqrtCurrentToFlow(I, qMax, cutoffPct || 0); shown = s.flow; }
+    else shown = frac * qMax;
+    var correct = (txMode === "dp") === !!dcsExtract;
+    return { q: q, dp: f.dp, dpPct: f.dpPct, I: I, dcsFlow: shown, configOk: correct,
+             issue: correct ? null : (txMode === "dp" ? "missing" : "double") };
+  }
+  // Hydrostatic level (open tank, transmitter at the HP tap): calibrated with rhoCal; actual liquid rhoActual.
+  function litModel(h, hMax, rhoActual, rhoCal, g) {
+    g = fin(g) ? g : 9.80665;
+    need(fin(h, hMax, rhoActual, rhoCal) && hMax > 0 && rhoActual > 0 && rhoCal > 0, "Enter positive range and densities.");
+    var cal = level({ mode: "open", dp: 0, rhoL: rhoCal, hMax: hMax, g: g });
+    var dp = hydrostatic(rhoActual, Math.max(0, h), g), I = pvToCurrent(dp, cal.lrv, cal.urv).I;
+    return { h: h, dp: dp, lrv: cal.lrv, urv: cal.urv, I: I, indicated: currentToPv(I, 0, hMax).pv, pct: (I - 4) / 16 * 100 };
+  }
+
   root.InstCalc = {
     pvToCurrent: pvToCurrent, currentToPv: currentToPv, sqrtCurrentToFlow: sqrtCurrentToFlow,
     loopBudget: loopBudget, resistorSignal: resistorSignal, ohmsLaw: ohmsLaw, NE43: NE43, diagnose: diagnose,
     P_UNITS: P_UNITS, pConvert: pConvert, gaugeToAbs: gaugeToAbs, absToGauge: absToGauge, hydrostatic: hydrostatic, rangeInfo: rangeInfo,
     CVD: CVD, rtdResistance: rtdResistance, rtdTemperature: rtdTemperature,
     Q_UNITS: Q_UNITS, M_UNITS: M_UNITS, qConvert: qConvert, mConvert: mConvert, dpToFlow: dpToFlow, flowToDp: flowToDp,
-    level: level, valveCommand: valveCommand, inherent: inherent, simulateLoop: simulateLoop, loopMetrics: loopMetrics
+    level: level, valveCommand: valveCommand, inherent: inherent, simulateLoop: simulateLoop, loopMetrics: loopMetrics,
+    aiModule: aiModule, calibration: calibration, asFound: asFound, loopCheck: loopCheck, valveStep: valveStep,
+    pitModel: pitModel, titModel: titModel, fitModel: fitModel, litModel: litModel
   };
 })(typeof window !== "undefined" ? window : this);

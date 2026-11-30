@@ -11,7 +11,10 @@
   var UNITS = { V: "V", R: "Ω", W: "W", length: "m", ohmPerKm: "Ω/km (per conductor)", Vdrop: "V", vmin: "V", vmax: "V", satLow: "mA", satHigh: "mA", burden: "Ω" };
   var LABELS = { tag: "Tag", V: "Supply voltage", kind: "Type", lrv: "LRV", urv: "URV", unit: "Unit", pv: "Process value", vmin: "Minimum operating voltage",
     vmax: "Maximum voltage", satLow: "Low saturation", satHigh: "High saturation", hart: "HART device", system: "System", R: "Resistance", W: "Power rating",
-    length: "Cable length", ohmPerKm: "Conductor resistance", Vdrop: "Fixed voltage drop", mode: "Mode", burden: "Ammeter burden" };
+    length: "Cable length", ohmPerKm: "Conductor resistance", Vdrop: "Fixed voltage drop", mode: "Mode", burden: "Ammeter burden",
+    output: "Transmitter output (linear or DP for flow)", alarm: "Fault / alarm state", alarmLow: "Low alarm current", alarmHigh: "High alarm current",
+    extract: "Square-root extraction in the AI" };
+  UNITS.alarmLow = "mA"; UNITS.alarmHigh = "mA";
   var KINDNAME = { P: "Pressure (PIT)", T: "Temperature (TIT)", F: "Flow (FIT)", L: "Level (LIT)" };
 
   function el(name, attrs, parent, text) {
@@ -53,23 +56,30 @@
 
   /* --------------------------------------------------------------- symbols */
   function icon(g, c) {
-    var p = c.params, cx = 34, cy = 46;
+    var p = c.params, cx = 34, cy = 44;
     switch (c.type) {
-      case "psu":
-        el("line", { x1: cx - 14, y1: cy - 8, x2: cx + 14, y2: cy - 8, "class": "sym" }, g);
-        el("line", { x1: cx - 8, y1: cy, x2: cx + 8, y2: cy, "class": "sym thick" }, g);
-        el("line", { x1: cx - 14, y1: cy + 8, x2: cx + 14, y2: cy + 8, "class": "sym" }, g);
-        el("line", { x1: cx - 8, y1: cy + 16, x2: cx + 8, y2: cy + 16, "class": "sym thick" }, g);
+      case "psu":                                   // DIN-rail supply module with output LED
+        el("rect", { x: cx - 20, y: cy - 26, width: 40, height: 52, rx: 4, "class": "ic-mod" }, g);
+        el("rect", { x: cx - 20, y: cy - 26, width: 40, height: 10, rx: 4, "class": "ic-band" }, g);
+        el("text", { x: cx, y: cy + 4, "text-anchor": "middle", "class": "bub-t" }, g, "24V");
+        el("circle", { cx: cx - 10, cy: cy + 16, r: 3.5, "class": "ic-led" + (c._on ? " on" : "") }, g);
+        el("text", { x: cx - 2, y: cy + 19, "class": "ic-s" }, g, "DC");
         break;
-      case "tx":
-        el("circle", { cx: cx, cy: cy, r: 22, "class": "bubble" }, g);
-        var tagParts = String(p.tag || "").split("-");
-        el("text", { x: cx, y: cy - 2, "text-anchor": "middle", "class": "bub-t" }, g, (tagParts[0] || "").slice(0, 4));
-        el("text", { x: cx, y: cy + 12, "text-anchor": "middle", "class": "bub-n" }, g, (tagParts[1] || "").slice(0, 5));
+      case "tx":                                    // two-wire transmitter: housing, display, process connection
+        el("rect", { x: cx - 22, y: cy - 26, width: 44, height: 34, rx: 16, "class": "ic-house" }, g);
+        el("circle", { cx: cx, cy: cy - 9, r: 11, "class": "ic-win" }, g);
+        el("text", { x: cx, y: cy - 5, "text-anchor": "middle", "class": "ic-lcd" }, g, { P: "P", T: "T", F: "F", L: "L" }[p.kind] || "P");
+        el("rect", { x: cx - 8, y: cy + 8, width: 16, height: 10, "class": "ic-body" }, g);
+        if (p.kind === "T") el("rect", { x: cx - 3, y: cy + 18, width: 6, height: 14, rx: 2, "class": "ic-well" }, g);
+        else if (p.kind === "F" || p.kind === "L") el("rect", { x: cx - 16, y: cy + 18, width: 32, height: 8, rx: 2, "class": "ic-body" }, g);
+        else el("rect", { x: cx - 4, y: cy + 18, width: 8, height: 9, "class": "ic-body" }, g);
         break;
-      case "ai":
-        el("rect", { x: cx - 20, y: cy - 18, width: 40, height: 36, rx: 4, "class": "sym-box" }, g);
-        el("text", { x: cx, y: cy + 5, "text-anchor": "middle", "class": "bub-t" }, g, "AI");
+      case "ai":                                    // PLC / DCS analog-input card with channel LED
+        el("rect", { x: cx - 18, y: cy - 26, width: 36, height: 54, rx: 3, "class": "ic-mod" }, g);
+        el("rect", { x: cx - 18, y: cy - 26, width: 36, height: 9, rx: 3, "class": "ic-band" }, g);
+        el("text", { x: cx, y: cy + 2, "text-anchor": "middle", "class": "bub-t" }, g, "AI");
+        el("circle", { cx: cx - 7, cy: cy + 14, r: 3, "class": "ic-led" + (c._on ? " on" : "") }, g);
+        el("text", { x: cx + 1, y: cy + 17, "class": "ic-s" }, g, p.system);
         break;
       case "res":
         el("path", { d: "M" + (cx - 22) + "," + cy + " l6,0 l4,-8 l6,16 l6,-16 l6,16 l6,-16 l4,8 l6,0", "class": "sym" }, g);
@@ -82,9 +92,11 @@
         el("rect", { x: cx - 20, y: cy - 18, width: 40, height: 36, rx: 4, "class": "sym-box" }, g);
         el("text", { x: cx, y: cy + 5, "text-anchor": "middle", "class": "bub-t" }, g, p.kind === "barrier" ? "IS" : "ISO");
         break;
-      case "meter":
-        el("circle", { cx: cx, cy: cy, r: 18, "class": "sym-box" }, g);
-        el("text", { x: cx, y: cy + 5, "text-anchor": "middle", "class": "bub-t" }, g, p.mode === "V" ? "V" : "mA");
+      case "meter":                                 // handheld multimeter
+        el("rect", { x: cx - 17, y: cy - 26, width: 34, height: 52, rx: 6, "class": "ic-dmm" }, g);
+        el("rect", { x: cx - 12, y: cy - 21, width: 24, height: 13, rx: 2, "class": "ic-win" }, g);
+        el("text", { x: cx, y: cy - 11, "text-anchor": "middle", "class": "ic-lcd" }, g, p.mode === "V" ? "V" : "mA");
+        el("circle", { cx: cx, cy: cy + 8, r: 7, "class": "ic-knob" }, g);
         break;
     }
   }
@@ -210,9 +222,12 @@
   }
   function addComp(type) {
     if (state.c.components.length >= L.LIMITS.components) { flash("Component limit reached (" + L.LIMITS.components + ")."); return; }
+    var variantKind = null;
+    if (type.indexOf(":") > 0) { variantKind = type.split(":")[1]; type = type.split(":")[0]; }
     var id; do { id = type + (state.counter++); } while (comp(id));
     var params = {}; Object.keys(L.TYPES[type].params).forEach(function (k) { params[k] = L.TYPES[type].params[k].def; });
-    if (params.tag !== undefined && type !== "gnd") params.tag = String(params.tag).replace(/\d+$/, "") + (state.c.components.filter(function (c) { return c.type === type; }).length + 1);
+    if (variantKind && type === "tx") Object.assign(params, L.variant(variantKind).tx);
+    else if (params.tag !== undefined && type !== "gnd") params.tag = String(params.tag).replace(/\d+$/, "") + (state.c.components.filter(function (c) { return c.type === type; }).length + 1);
     var c = { id: id, type: type, x: 0, y: 0, params: params }, spot = freeSpot(c); c.x = spot[0]; c.y = spot[1];
     state.c.components.push(c); state.sel = { kind: "comp", id: id }; update();
   }
@@ -275,7 +290,10 @@
     try { state.res = L.solve(state.c); } catch (e) { state.res = null; flash(e.message); }
     errIds = {}; warnIds = {};
     if (state.res) state.res.messages.forEach(function (m) { m.ids.forEach(function (id) { if (m.level === "error") errIds[id] = true; else if (m.level === "warning") warnIds[id] = true; }); });
+    var on = state.res && isFinite(state.res.I) && state.res.I > 0.5;
+    state.c.components.forEach(function (c) { Object.defineProperty(c, "_on", { value: (c.type === "psu") || (on && state.res.loop.indexOf(c.id) >= 0), configurable: true, enumerable: false }); });
     render(); if (!keepProps) renderProps(); renderResults();
+    if (window.__guided) window.__guided.progress();
   }
   function renderResults() {
     var r = state.res; if (!r) { out.innerHTML = ""; return; }
@@ -293,6 +311,7 @@
       rd.forEach(function (id) {
         var x = r.readings[id], c = comp(id), tag = esc(c ? c.params.tag : id);
         if (x.kind === "AI") html += '<tr><th scope="row">' + tag + '</th><td class="num txt">' + fmt(x.mA, 3) + " mA · " + fmt(x.V, 3) + " V · <b>" + fmt(x.pv, 3) + " " + esc(x.unit) + "</b>" + (x.diagnosis ? "<br><small>" + esc(x.diagnosis.label) + "</small>" : "") + "</td></tr>";
+        else if (x.kind === "RTD") html += '<tr><th scope="row">' + tag + ' sensor</th><td class="num txt">Pt100 ' + fmt(x.R, 2) + " Ω<br><small>" + esc(x.note) + "</small></td></tr>";
         else if (x.kind === "V") html += '<tr><th scope="row">' + tag + ' (V)</th><td class="num">' + (x.value === null ? "not connected" : fmt(x.value, 3) + " V") + "</td></tr>";
         else html += '<tr><th scope="row">' + tag + ' (A)</th><td class="num">' + fmt(x.value, 3) + " mA</td></tr>";
       });
@@ -373,5 +392,60 @@
   });
 
   window.__loopsim = { state: state, update: update, load: loadCircuit, terminalClick: terminalClick, addComp: addComp, exportSvgString: exportSvgString };
+
+  /* --------------------------------------------------------------- guided mode (exercises verified by LoopSim.exercises[].check) */
+  var gp = document.getElementById("ls-guided");
+  if (gp && L.exercises) {
+    var exSel = gp.querySelector("select[data-exercise]"), instSel = gp.querySelector("select[data-instrument]"), instWrap = gp.querySelector("[data-inst-wrap]");
+    var objEl = gp.querySelector("[data-objective]"), stepsEl = gp.querySelector("[data-steps]"), progEl = gp.querySelector("[data-progress]");
+    var ansWrap = gp.querySelector("[data-answer-wrap]"), ansIn = gp.querySelector("input[data-answer]"), ansLab = gp.querySelector("[data-answer-label]");
+    var resEl = gp.querySelector("[data-result]"), active = null;
+    exSel.innerHTML = L.exercises.map(function (e, i) { return '<option value="' + e.id + '">' + (i + 1) + ". " + esc(e.title) + "</option>"; }).join("");
+    function cur() { return L.exercises.filter(function (e) { return e.id === exSel.value; })[0]; }
+    function describe() {
+      var e = cur();
+      objEl.textContent = e.objective;
+      stepsEl.innerHTML = e.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+      instWrap.hidden = !e.instrument;
+      ansWrap.hidden = !e.answer; if (e.answer) ansLab.textContent = e.answer.label + " (" + e.answer.unit + ")";
+    }
+    function start() {
+      var e = cur(); active = e; ansIn.value = ""; resEl.innerHTML = "";
+      loadCircuit(e.initial(instSel.value), "Exercise loaded: follow the steps, then press Check.");
+      gp.classList.add("running");
+    }
+    function itemsHtml(v, final) {
+      return '<ul class="ex-items">' + v.items.map(function (i) {
+        return '<li class="' + (i.ok ? "ok" : final ? "bad" : "todo") + '"><span aria-hidden="true">' + (i.ok ? "✓" : final ? "✕" : "○") + "</span>" + esc(i.text) + '<span class="sr-only">' + (i.ok ? " (done)" : " (not yet)") + "</span></li>";
+      }).join("") + "</ul>";
+    }
+    window.__guided = { progress: function () {
+      if (!active) { progEl.innerHTML = ""; return; }
+      try { var v = active.check(state.c, ansIn.value); progEl.innerHTML = itemsHtml(v, false); } catch (e) { progEl.innerHTML = ""; }
+    }, active: function () { return active; } };
+    exSel.addEventListener("change", function () { describe(); active = null; progEl.innerHTML = ""; resEl.innerHTML = ""; gp.classList.remove("running"); });
+    gp.querySelector("[data-start]").addEventListener("click", start);
+    gp.querySelector("[data-reset-ex]").addEventListener("click", function () { if (active) start(); });
+    ansIn.addEventListener("input", function () { window.__guided.progress(); });
+    gp.querySelector("[data-check]").addEventListener("click", function () {
+      if (!active) { resEl.innerHTML = badge("info", "Press Start exercise first."); return; }
+      var v = active.check(state.c, ansIn.value);
+      resEl.innerHTML = (v.pass ? badge("ok", "Correct: the circuit meets every requirement") : badge("error", "Not yet: see the unchecked items")) +
+        itemsHtml(v, true) + (v.pass ? '<p class="ex-expl"><b>Why:</b> ' + esc(v.explanation) + "</p>" : '<p class="ex-expl">Adjust the circuit and press Check again. <button type="button" class="linkish" data-explain>Show explanation</button></p>');
+      var b = resEl.querySelector("[data-explain]"); if (b) b.addEventListener("click", function () { b.parentNode.innerHTML = "<b>Explanation:</b> " + esc(v.explanation); });
+    });
+    // mode switch
+    var modeBtns = root.querySelectorAll("[data-mode-btn]");
+    Array.prototype.forEach.call(modeBtns, function (b) {
+      b.addEventListener("click", function () {
+        var guided = b.getAttribute("data-mode-btn") === "guided";
+        Array.prototype.forEach.call(modeBtns, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        gp.hidden = !guided; root.classList.toggle("guided", guided);
+        if (!guided) { active = null; progEl.innerHTML = ""; }
+      });
+    });
+    describe();
+  }
+
   update();
 })();

@@ -28,9 +28,11 @@
     tx:    { label: "2-wire transmitter", terminals: ["p", "n"], polar: true,
              params: { tag: str("PIT-101"), kind: en("P", ["P", "T", "F", "L"]), lrv: num(0, -1e6, 1e6), urv: num(10, -1e6, 1e6),
                        unit: str("bar"), pv: num(5, -1e6, 1e6), vmin: num(10.5, 0, 60), vmax: num(42, 1, 100),
-                       satLow: num(3.8, 3, 4), satHigh: num(20.5, 20, 23), hart: bool(false) } },
+                       satLow: num(3.8, 3, 4), satHigh: num(20.5, 20, 23), hart: bool(false),
+                       output: en("linear", ["linear", "dp"]), alarm: en("none", ["none", "low", "high"]),
+                       alarmLow: num(3.6, 3, 4), alarmHigh: num(21, 20, 23) } },
     ai:    { label: "Analog input", terminals: ["p", "n"], polar: true,
-             params: { tag: str("AI-01"), system: en("PLC", ["PLC", "DCS"]), R: num(250, 0, 100000), lrv: num(0, -1e6, 1e6), urv: num(10, -1e6, 1e6), unit: str("bar") } },
+             params: { tag: str("AI-01"), system: en("PLC", ["PLC", "DCS"]), R: num(250, 0, 100000), lrv: num(0, -1e6, 1e6), urv: num(10, -1e6, 1e6), unit: str("bar"), extract: bool(false) } },
     res:   { label: "Resistor", terminals: ["p", "n"], polar: false,
              params: { tag: str("R1"), R: num(250, 0, 1e6), W: num(0.25, 0.001, 100) } },
     cable: { label: "Cable (loop)", terminals: ["p", "n"], polar: false,
@@ -51,10 +53,21 @@
       case "iso": return p.R; case "meter": return p.mode === "A" ? p.burden : 0; default: return 0;
     }
   }
+  // Transmitter output command. output "linear": I linear in PV. output "dp": PV is a flow and the
+  // transmitter sends differential pressure, I = 4 + 16 (Q/Qspan)^2 (no square-root extraction in the device).
+  // alarm "low"/"high": the device drives its configured failure current (e.g. NAMUR NE43 levels).
   function txCommand(p) {
+    if (p.alarm === "low") return { raw: p.alarmLow, I: p.alarmLow, saturated: false, alarm: "low" };
+    if (p.alarm === "high") return { raw: p.alarmHigh, I: p.alarmHigh, saturated: false, alarm: "high" };
     var frac = (p.pv - p.lrv) / (p.urv - p.lrv);
+    if (p.output === "dp") frac = frac > 0 ? frac * frac : frac;
     var raw = 4 + 16 * frac;
-    return { raw: raw, I: Math.min(p.satHigh, Math.max(p.satLow, raw)), saturated: raw < p.satLow || raw > p.satHigh };
+    return { raw: raw, I: Math.min(p.satHigh, Math.max(p.satLow, raw)), saturated: raw < p.satLow || raw > p.satHigh, alarm: null };
+  }
+  function aiValue(p, mA) {
+    var frac = (mA - 4) / 16;
+    if (p.extract) frac = frac > 0 ? Math.sqrt(frac) : 0;
+    return p.lrv + frac * (p.urv - p.lrv);
   }
 
   /* ------------------------------------------------------------------ validation / normalisation */
@@ -263,6 +276,7 @@
       var p = tx.params, cmd = txCommand(p), avail = V - Vdrops - p.vmin;
       var Ilimit = Rsum > 0 ? avail / Rsum * 1000 : (avail >= 0 ? Infinity : 0);   // mA
       result.Icommand = cmd.I; result.IlimitMA = Ilimit;
+      if (cmd.alarm) msg("warning", "TX_ALARM", name(tx) + " is signalling a detected fault with its " + cmd.alarm + " alarm current (" + cmd.I + " mA). The AI value is not a process measurement.", [tx.id]);
       if (cmd.saturated) msg("warning", "PV_OUT_OF_RANGE", "The process value is outside the transmitter range; its output saturates at " + cmd.I.toFixed(2) + " mA.", [tx.id]);
       if (avail <= 0) {
         I = 0;
@@ -314,11 +328,15 @@
     path.forEach(function (s) {
       var c = s.c, sign = s.entry === "p" ? 1 : -1;
       if (c.type === "ai") {
-        var Iai = sign * I, pv = c.params.lrv + (Iai - 4) / 16 * (c.params.urv - c.params.lrv);
+        var Iai = sign * I, pv = aiValue(c.params, Iai);
         var dg = root.InstCalc ? root.InstCalc.diagnose(Math.max(0, Iai)) : null;
         result.readings[c.id] = { kind: "AI", mA: Iai, V: Iai / 1000 * c.params.R, pv: pv, unit: c.params.unit, diagnosis: dg };
         if (tx && (tx.params.lrv !== c.params.lrv || tx.params.urv !== c.params.urv || tx.params.unit !== c.params.unit))
           msg("warning", "RANGE_MISMATCH", "Range mismatch: " + name(tx) + " is ranged " + tx.params.lrv + "–" + tx.params.urv + " " + tx.params.unit + " but " + name(c) + " is configured " + c.params.lrv + "–" + c.params.urv + " " + c.params.unit + ". The displayed value will be wrong.", [tx.id, c.id]);
+        if (tx && tx.params.output === "dp" && !c.params.extract)
+          msg("warning", "EXTRACTION_MISSING", name(tx) + " sends differential pressure (no square-root extraction) but " + name(c) + " scales it linearly, so the flow reads low: it shows % DP, not % flow.", [tx.id, c.id]);
+        if (tx && tx.params.output !== "dp" && c.params.extract)
+          msg("warning", "EXTRACTION_DOUBLE", name(c) + " applies square-root extraction to a signal that is already linear in the process value; extraction must be applied only once.", [tx.id, c.id]);
       }
       if (c.type === "meter" && c.params.mode === "A") result.readings[c.id] = { kind: "A", value: sign * I };
       if (c.type === "res") {
@@ -328,6 +346,8 @@
       }
       if (c.type === "iso" && c.params.kind === "barrier") msg("info", "IS_NOTE", name(c) + " is an educational series model only. Intrinsic-safety design requires entity-parameter checks (Uo, Io, Po, Co, Lo) against certified documentation.", [c.id]);
     });
+    if (tx && tx.params.kind === "T" && /°C/.test(tx.params.unit) && tx.params.pv >= -200 && tx.params.pv <= 850 && root.InstCalc)
+      result.readings[tx.id] = { kind: "RTD", R: root.InstCalc.rtdResistance(tx.params.pv, 100), note: "Pt100 sensor resistance at the process temperature (IEC 60751)" };
     if (msgs.every(function (m) { return m.level !== "error" && m.level !== "warning"; }) && tx)
       msg("ok", "LOOP_OK", "The loop is complete, polarity is correct and the transmitter has " + result.txMargin.toFixed(2) + " V above its minimum operating voltage.", []);
     return finish();
@@ -346,7 +366,8 @@
   }
 
   /* ------------------------------------------------------------------ examples */
-  function C(id, type, x, y, params) { return { id: id, type: type, x: x, y: y, params: params || {} }; }
+  // parameters are deep-copied so that edits to one example instance never alter the shared defaults
+  function C(id, type, x, y, params) { return { id: id, type: type, x: x, y: y, params: JSON.parse(JSON.stringify(params || {})) }; }
   function W(a, at, b, bt) { return { from: { c: a, t: at }, to: { c: b, t: bt } }; }
   var BASE_TX = { tag: "PIT-101", kind: "P", lrv: 0, urv: 10, unit: "bar", pv: 5, vmin: 10.5, vmax: 42 };
   var BASE_AI = { tag: "PLC AI-01", system: "PLC", R: 250, lrv: 0, urv: 10, unit: "bar" };
@@ -383,6 +404,111 @@
     }
   };
 
+  /* ------------------------------------------------------------------ transmitter variants (guided mode) */
+  var VARIANTS = {
+    P: { tx: { tag: "PIT-101", kind: "P", lrv: 0, urv: 10, unit: "bar", pv: 5, vmin: 10.5, output: "linear" }, ai: { tag: "PLC AI-01", lrv: 0, urv: 10, unit: "bar", extract: false } },
+    T: { tx: { tag: "TIT-201", kind: "T", lrv: -50, urv: 150, unit: "°C", pv: 60, vmin: 11, output: "linear" }, ai: { tag: "DCS AI-02", system: "DCS", lrv: -50, urv: 150, unit: "°C", extract: false } },
+    F: { tx: { tag: "FIT-301", kind: "F", lrv: 0, urv: 250, unit: "m³/h", pv: 150, vmin: 10.5, output: "dp" }, ai: { tag: "DCS AI-03", system: "DCS", lrv: 0, urv: 250, unit: "m³/h", extract: true } },
+    L: { tx: { tag: "LIT-401", kind: "L", lrv: 0, urv: 5, unit: "m", pv: 2.5, vmin: 10.5, output: "linear" }, ai: { tag: "PLC AI-04", lrv: 0, urv: 5, unit: "m", extract: false } }
+  };
+  function variant(kind) { var v = VARIANTS[kind] || VARIANTS.P; return { tx: Object.assign({}, BASE_TX, v.tx), ai: Object.assign({}, BASE_AI, v.ai) }; }
+
+  /* ------------------------------------------------------------------ guided exercises
+     Each check() normalises and solves the CURRENT circuit and inspects topology, polarity,
+     readings and parameters. Nothing is scripted: an incorrect circuit cannot pass. */
+  function has(r, code) { return r.messages.some(function (m) { return m.code === code; }); }
+  function inLoop(r, id) { return r.loop.indexOf(id) >= 0; }
+  function first(c, type) { return c.components.filter(function (x) { return x.type === type; })[0]; }
+  function item(ok, text) { return { ok: !!ok, text: text }; }
+  function verdict(items, explanation) { return { pass: items.every(function (i) { return i.ok; }), items: items, explanation: explanation }; }
+  function mA(r) { return isFinite(r.I) ? r.I.toFixed(2) : "—"; }
+  var EXERCISES = [
+    { id: "build", title: "Build a correct 2-wire transmitter loop",
+      objective: "Wire the supply, the transmitter and the analog input into one series loop so that the transmitter current reaches the AI.",
+      steps: ["Connect the supply + terminal to the transmitter + terminal.", "Connect the transmitter − terminal to the AI + terminal.", "Connect the AI − terminal back to the supply − terminal.", "Press Check."],
+      instrument: true,
+      initial: function (kind) {
+        var v = variant(kind);
+        return { format: FORMAT, version: VERSION, title: "Exercise 1", wires: [],
+          components: [C("psu", "psu", 80, 300, { tag: "PSU-1", V: 24 }), C("tx", "tx", 420, 110, v.tx), C("ai", "ai", 760, 300, v.ai)] };
+      },
+      check: function (c) {
+        c = normalize(c); var r = solve(c), tx = first(c, "tx"), ai = first(c, "ai");
+        return verdict([
+          item(first(c, "psu") && !has(r, "NO_SUPPLY"), "A 24 VDC supply is present."),
+          item(tx && inLoop(r, tx.id), "The transmitter is in the supply’s current path."),
+          item(ai && inLoop(r, ai.id), "The analog input is in the same series loop."),
+          item(!has(r, "OPEN_CIRCUIT") && !has(r, "BRANCH"), "The loop is closed and has no branches."),
+          item(!has(r, "REVERSED_TX") && !has(r, "REVERSED_AI"), "Current enters the transmitter and the AI at their + terminals."),
+          item(r.status !== "error" && r.I >= 3.8 && r.I <= 20.5, "A valid 4–20 mA current flows (" + mA(r) + " mA).")
+        ], "In a two-wire loop the transmitter draws its power from the loop and regulates the series current. The AI input resistance turns that current into a voltage for the analog-to-digital converter. Current must enter every polarised device at its + terminal.");
+      } },
+    { id: "voltage", title: "Read the voltage across a 250 Ω AI input",
+      objective: "Connect the multimeter (voltmeter mode) across the AI input and enter the voltage you expect it to read.",
+      steps: ["Connect the multimeter + to the AI + terminal and the multimeter − to the AI − terminal.", "Calculate V = I × R from the loop current shown in the results.", "Enter your value and press Check."],
+      answer: { label: "Expected voltage across the AI", unit: "V" },
+      initial: function () {
+        var c = EXAMPLES.correct(); c.title = "Exercise 2";
+        c.wires = c.wires.filter(function (w) { return w.from.c !== "dmm" && w.to.c !== "dmm"; });
+        c.components.forEach(function (x) { if (x.id === "tx") x.params.pv = 7; });
+        return c;
+      },
+      check: function (c, answer) {
+        c = normalize(c); var r = solve(c), ai = first(c, "ai"), dmm = first(c, "meter");
+        var Vai = ai && r.readings[ai.id] ? r.readings[ai.id].V : NaN, rd = dmm && r.readings[dmm.id] ? r.readings[dmm.id].value : null;
+        var across = !!(dmm && dmm.params.mode === "V" && rd !== null && Math.abs(rd - Vai) < 1e-6);
+        var a = parseFloat(answer);
+        return verdict([
+          item(r.status !== "error" && ai && inLoop(r, ai.id), "The loop is complete and the AI carries the loop current."),
+          item(dmm && dmm.params.mode === "V", "The multimeter is in voltage (V) mode."),
+          item(across, rd === null ? "Connect the multimeter across the AI input." : "The multimeter reads " + rd.toFixed(3) + " V" + (across ? " across the AI input." : ": connect + to AI+ and − to AI−.")),
+          item(isFinite(a) && isFinite(Vai) && Math.abs(a - Vai) <= 0.02, isFinite(a) ? "Your value " + a + " V compared with I × R = " + (isFinite(Vai) ? Vai.toFixed(3) : "—") + " V (±0.02 V)." : "Enter the expected voltage.")
+        ], "A voltmeter is connected in parallel with the element it measures. With 250 Ω, 4 mA gives 1 V and 20 mA gives 5 V, which is why 1–5 V inputs and 4–20 mA loops carry the same information.");
+      } },
+    { id: "open", title: "Find and repair an open circuit",
+      objective: "The AI reads 0 mA. Find the missing connection and restore the loop.",
+      steps: ["Look at the terminal voltages: with no current, the full 24 V appears at every point up to the break.", "Add the missing wire.", "Press Check."],
+      initial: function () { var c = EXAMPLES.open(); c.title = "Exercise 3"; return c; },
+      check: function (c) {
+        c = normalize(c); var r = solve(c), tx = first(c, "tx"), ai = first(c, "ai");
+        return verdict([
+          item(!has(r, "OPEN_CIRCUIT"), "No open circuit remains."),
+          item(tx && ai && inLoop(r, tx.id) && inLoop(r, ai.id), "Transmitter and AI are both in the loop."),
+          item(!has(r, "REVERSED_TX") && !has(r, "REVERSED_AI"), "Polarity is correct."),
+          item(r.status !== "error" && r.I >= 3.8, "Loop current restored (" + mA(r) + " mA).")
+        ], "With an open circuit no current flows, so the passive elements drop no voltage. Measuring the voltage at successive terminals, from the supply towards the field, locates the break.");
+      } },
+    { id: "lowv", title: "Fix insufficient transmitter voltage",
+      objective: "The transmitter cannot reach high currents because the barrier, the long cable and the AI take too much voltage. Make the loop work up to the 20.5 mA saturation current without removing the barrier or shortening the 1500 m cable run.",
+      steps: ["Inspect the transmitter terminal voltage and the ‘maximum current at Vmin’.", "Change parameters: e.g. supply voltage, cable conductor resistance (larger conductor), or a transmitter with a lower minimum voltage.", "Press Check."],
+      initial: function () { var c = EXAMPLES.lowVoltage(); c.title = "Exercise 4"; return c; },
+      check: function (c) {
+        c = normalize(c); var r = solve(c), iso = first(c, "iso"), cbl = first(c, "cable"), tx = first(c, "tx");
+        return verdict([
+          item(iso && inLoop(r, iso.id), "The barrier is still in the loop."),
+          item(cbl && inLoop(r, cbl.id) && cbl.params.length >= 1500, "The 1500 m cable run is still in the loop."),
+          item(!has(r, "UNDERVOLTAGE") && !has(r, "NO_START") && r.status !== "error", "The transmitter has at least its minimum voltage at the present signal."),
+          item(tx && !has(r, "FULLSCALE_LIMIT") && r.IlimitMA >= tx.params.satHigh, "The loop can supply " + (tx ? tx.params.satHigh : 20.5) + " mA (limit " + (isFinite(r.IlimitMA) ? r.IlimitMA.toFixed(2) : "—") + " mA)."),
+          item(!has(r, "OVERVOLTAGE"), "The transmitter maximum voltage is not exceeded.")
+        ], "The supply must cover the transmitter minimum voltage plus I × (all series resistance) plus fixed drops, at the highest current the device can produce. Remedies include a higher but permitted supply voltage, lower-resistance cable, a lower-burden input or a transmitter with a lower minimum voltage. Never bypass a barrier: in hazardous areas it is part of the certified protection concept.");
+      } },
+    { id: "range", title: "Trace a range mismatch",
+      objective: "The transmitter and the PLC disagree about the process value. Correct the configuration so that the PLC shows the field value.",
+      steps: ["Compare the transmitter LRV/URV with the AI LRV/URV.", "The transmitter is calibrated 0–10 bar: correct the wrong side.", "Press Check."],
+      initial: function () { var c = EXAMPLES.correct(); c.title = "Exercise 5"; c.components.forEach(function (x) { if (x.id === "ai") x.params.urv = 16; if (x.id === "tx") x.params.pv = 6; }); return c; },
+      check: function (c) {
+        c = normalize(c); var r = solve(c), tx = first(c, "tx"), ai = first(c, "ai"), rd = ai && r.readings[ai.id];
+        return verdict([
+          item(r.status !== "error", "The loop works electrically."),
+          item(tx && tx.params.lrv === 0 && tx.params.urv === 10, "The transmitter keeps its calibrated 0–10 bar range."),
+          item(!has(r, "RANGE_MISMATCH"), "Transmitter and AI ranges and units agree."),
+          item(rd && tx && Math.abs(rd.pv - tx.params.pv) < 1e-6, "The PLC value equals the field value (" + (rd ? rd.pv.toFixed(2) : "—") + " vs " + (tx ? tx.params.pv : "—") + " bar).")
+        ], "The current is the same in both cases; only the scaling differs. 12 mA is 50 % of span: 5 bar on a 0–10 bar range but 8 bar on 0–16 bar. Always check that the transmitter range, the AI scaling and the engineering units match.");
+      } }
+  ];
+
   root.LoopSim = { FORMAT: FORMAT, VERSION: VERSION, CANVAS: CANVAS, LIMITS: LIMITS, TYPES: TYPES, normalize: normalize, parse: parse,
-    serialize: serialize, solve: solve, examples: EXAMPLES, cableR: cableR, txCommand: txCommand };
+    serialize: serialize, solve: solve, examples: EXAMPLES, cableR: cableR, txCommand: txCommand, aiValue: aiValue,
+    variants: VARIANTS, variant: variant, exercises: EXERCISES };
+
 })(typeof window !== "undefined" ? window : this);
