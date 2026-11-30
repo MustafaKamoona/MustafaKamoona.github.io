@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Valves & Process Control | Instrumentation Lab</title>
+<meta name="description" content="Control valve 4–20 mA travel command, fail action and inherent characteristics, plus a FOPDT process with PI/PID control simulator.">
+<meta name="author" content="Mustafa A. Kamoona">
+<link rel="canonical" href="https://mustafakamoona.github.io/lab-control.html">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa A. Kamoona">
+<meta property="og:title" content="Control Valves & Process Control | Instrumentation Lab">
+<meta property="og:description" content="Control valve 4–20 mA travel command, fail action and inherent characteristics, plus a FOPDT process with PI/PID control simulator.">
+<meta property="og:url" content="https://mustafakamoona.github.io/lab-control.html">
+<meta property="og:image" content="https://mustafakamoona.github.io/assets/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </nav>
+</header>
+<section class="page-head lab-head">
+  <div class="wrap">
+    <span class="overline">Instrumentation Lab · Modules 08 &amp; 10</span>
+    <h1>Control valves &amp; process control</h1>
+    <p>See how a 4–20 mA command becomes valve travel, and how a PI/PID controller drives a simple process through setpoint changes and disturbances.</p>
+  </div>
+</section>
+<main id="main">
+<div class="wrap"><nav class="tool-switch" aria-label="Engineering tools sections"><a href="tools.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Power &amp; Control Calculators</span></a><a href="instrumentation.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>Oil &amp; Gas Instrumentation Lab</span></a></nav></div>
+<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html">Overview &amp; symbols</a><a href="lab-signals.html">4–20 mA &amp; troubleshooting</a><a href="lab-loop.html">Loop simulator</a><a href="lab-process.html">Pressure · temperature · flow · level</a><a href="lab-control.html" aria-current="page">Valves &amp; process control</a></nav></div>
+<section class="section">
+  <div class="wrap">
+    <div class="tabs" data-tabs data-tabs-hash>
+      <div class="tablist" role="tablist" aria-label="Valves and control">
+        <button role="tab" id="t-valve" aria-controls="lab-valve" aria-selected="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-tools"></use></svg><span>Control valves &amp; positioners</span></button>
+        <button role="tab" id="t-pid" aria-controls="lab-pid" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-loop"></use></svg><span>Process control simulator</span></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="lab-valve" aria-labelledby="t-valve">
+        <div class="tool-head"><h2>Control valve command &amp; characteristics</h2><p>A positioner compares the 4–20 mA command with the measured stem position and adjusts the actuator air until they match.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="valve" novalidate>
+            <div class="two"><label class="field"><span class="flabel">Command signal <span class="unit">mA</span></span><input name="I" type="number" step="any" min="0" value="12"></label>
+            <label class="field"><span class="flabel">Positioner action</span><select name="action"><option value="direct">Direct: 4 mA = 0 %, 20 mA = 100 %</option><option value="reverse">Reverse: 4 mA = 100 %, 20 mA = 0 %</option></select></label></div>
+            <div class="two"><label class="field"><span class="flabel">Fail action (loss of air/signal)</span><select name="fail"><option value="FC">Air-to-open, fail closed (FC)</option><option value="FO">Air-to-close, fail open (FO)</option></select></label>
+            <label class="field"><span class="flabel">Inherent characteristic</span><select name="char"><option value="equal">Equal percentage</option><option value="linear">Linear</option><option value="quick">Quick opening</option></select></label></div>
+            <div class="two"><label class="field" data-char="equal"><span class="flabel">Rangeability R <span class="unit">equal %</span></span><input name="R" type="number" step="any" value="50"></label>
+            <label class="field"><span class="flabel">Actual travel (feedback) <span class="unit">%, optional</span></span><input name="actual" type="number" step="any" value=""></label></div>
+            <div class="btn-row"><button class="btn primary" type="submit">Calculate</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Enter values and press <b>Calculate</b>.</div></div>
+        </div>
+        <div class="table-wrap" style="margin-top:22px"><table class="compare">
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Meaning</th><th scope="col">How it is known</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Commanded position</th><td>Travel requested by the 4–20 mA signal</td><td>Controller output</td></tr>
+            <tr><th scope="row">Actual travel</th><td>Real stem or shaft position</td><td>Positioner feedback, limit switches, position transmitter (ZT)</td></tr>
+            <tr><th scope="row">Flow characteristic</th><td>Relation between travel and flow coefficient (Cv/Kv)</td><td>Valve trim design (inherent) and system pressure drop (installed)</td></tr>
+            <tr><th scope="row">Process flow</th><td>What actually passes through the valve</td><td>A flow measurement, never the valve position alone</td></tr>
+          </tbody>
+        </table></div>
+        <details class="method"><summary>Formulas &amp; notes</summary>
+          <p class="eq">Travel % = (I − 4)/16 × 100 (direct) &nbsp;·&nbsp; linear: f = x &nbsp;·&nbsp; equal %: f = R<sup>x−1</sup> &nbsp;·&nbsp; quick opening (illustrative): f = √x</p>
+          <ul><li>Fail action is set by the actuator spring: air-to-open valves close on loss of air (FC), air-to-close valves open (FO). Many positioners also go to the spring position when the 4–20 mA signal is lost; check the positioner manual and the safety requirement of the loop.</li>
+          <li>Valve sizing (Cv/Kv, cavitation, flashing, noise) follows IEC 60534 / ISA-75 and is not implemented here.</li></ul>
+        </details>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="lab-pid" aria-labelledby="t-pid" hidden>
+        <div class="tool-head"><h2>Process control simulator</h2><p>A first-order-plus-dead-time (FOPDT) process with a PI/PID controller. Everything is expressed in % of range.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="pid" novalidate>
+            <div class="two"><label class="field"><span class="flabel">Mode</span><select name="mode"><option value="closed">Closed loop (automatic)</option><option value="open">Open loop (manual step)</option></select></label>
+            <label class="field" data-mode="closed"><span class="flabel">Tuning preset</span><select name="preset"><option value="">Custom</option><option value="moderate">Moderate PI</option><option value="aggressive">Aggressive PI</option><option value="sluggish">Sluggish PI</option><option value="pid">PID</option><option value="ponly">P only (shows offset)</option></select></label></div>
+            <fieldset class="sub"><legend>Process</legend>
+              <div class="two"><label class="field"><span class="flabel">Gain K <span class="unit">%PV per %CO</span></span><input name="K" type="number" step="any" value="1.5"></label>
+              <label class="field"><span class="flabel">Time constant τ <span class="unit">s</span></span><input name="tau" type="number" step="any" value="10"></label></div>
+              <div class="two"><label class="field"><span class="flabel">Dead time θ <span class="unit">s</span></span><input name="theta" type="number" step="any" value="2"></label>
+              <label class="field"><span class="flabel">Simulated time <span class="unit">s</span></span><input name="tEnd" type="number" step="any" value="120"></label></div>
+            </fieldset>
+            <fieldset class="sub" data-mode="closed"><legend>Controller (ISA ideal form)</legend>
+              <div class="two"><label class="field"><span class="flabel">Kc <span class="unit">%CO per %PV</span></span><input name="Kc" type="number" step="any" value="1"></label>
+              <label class="field"><span class="flabel">Ti <span class="unit">s (0 = no integral)</span></span><input name="Ti" type="number" step="any" value="12"></label></div>
+              <label class="field"><span class="flabel">Td <span class="unit">s (0 = no derivative)</span></span><input name="Td" type="number" step="any" value="0"></label>
+            </fieldset>
+            <fieldset class="sub"><legend>Scenario</legend>
+              <div class="two"><label class="field"><span class="flabel">Initial setpoint / PV <span class="unit">%</span></span><input name="sp0" type="number" step="any" value="40"></label>
+              <label class="field" data-mode="closed"><span class="flabel">New setpoint <span class="unit">%</span></span><input name="sp1" type="number" step="any" value="60"></label></div>
+              <div class="two"><label class="field"><span class="flabel">Step time <span class="unit">s</span></span><input name="tSp" type="number" step="any" value="5"></label>
+              <label class="field" data-mode="open" hidden><span class="flabel">Manual output step <span class="unit">%CO</span></span><input name="uStep" type="number" step="any" value="10"></label></div>
+              <div class="two"><label class="field"><span class="flabel">Load disturbance <span class="unit">%CO equivalent</span></span><input name="dist" type="number" step="any" value="10"></label>
+              <label class="field"><span class="flabel">Disturbance time <span class="unit">s</span></span><input name="tDist" type="number" step="any" value="70"></label></div>
+            </fieldset>
+            <div class="btn-row"><button class="btn primary" type="submit">Simulate</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Press <b>Simulate</b>.</div></div>
+        </div>
+        <details class="method"><summary>Model, controller &amp; limitations</summary>
+          <p class="eq">Process: τ dPV/dt = −PV + K · [CO(t − θ) + d(t − θ)] &nbsp;·&nbsp; Controller: CO = bias + Kc [e + (1/Ti)∫e dt − Td · dPV<sub>f</sub>/dt], e = SP − PV</p>
+          <ul><li>Simulated with a 0.05 s step (exact zero-order-hold process update; dead time rounded to whole steps). Integral by backward Euler; derivative on the measurement with a first-order filter (Td/10) to avoid derivative kick; output limited to 0–100 % with integrator clamping.</li>
+          <li>Direct or reverse action follows the sign of K (use a negative Kc for a negative process gain). The process starts in steady state at the initial setpoint.</li>
+          <li>Real loops add valve stiction and dead band, measurement noise and filtering, non-linear and time-varying processes, and interaction with other loops. These settings are for learning only and are not tuning recommendations for any real equipment.</li></ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Mustafa A. Kamoona</h4>
+        <p>Electrical engineer and Ph.D. researcher in Electrical Power Systems at Universidad de Sevilla, working on hybrid AC/DC distribution networks, power electronics and intelligent control.</p>
+        <div class="footer-icons"><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-orcid"></use></svg></a><a href="https://github.com/MustafaKamoona" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-github"></use></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=58074007400" target="_blank" rel="noopener noreferrer" aria-label="Scopus"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-scopus"></use></svg></a><a href="https://ieeexplore.ieee.org/author/559897141330748" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-ieee"></use></svg></a><a href="https://openalex.org/A5130604963" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="software.html">Software &amp; Data</a></li>
+          <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Profile</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Professional Experience</a></li>
+          <li><a href="service.html">Academic Service</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-close"></use></svg></button>
+  <img src="data:," alt="">
+  <p></p>
+</dialog>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/instcalc.js" defer></script>
+<script src="assets/js/lab.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
+</body>
+</html>

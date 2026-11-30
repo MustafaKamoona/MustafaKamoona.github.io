@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oil & Gas Instrumentation Lab | Mustafa A. Kamoona</title>
+<meta name="description" content="Interactive instrumentation tools for oil and gas, control and maintenance engineers: 4–20 mA calculators, a 24 VDC loop simulator, pressure, temperature, flow, level, valve and PID tools, plus ISA-5.1 symbols.">
+<meta name="author" content="Mustafa A. Kamoona">
+<link rel="canonical" href="https://mustafakamoona.github.io/instrumentation.html">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa A. Kamoona">
+<meta property="og:title" content="Oil & Gas Instrumentation Lab | Mustafa A. Kamoona">
+<meta property="og:description" content="Interactive instrumentation tools for oil and gas, control and maintenance engineers: 4–20 mA calculators, a 24 VDC loop simulator, pressure, temperature, flow, level, valve and PID tools, plus ISA-5.1 symbols.">
+<meta property="og:url" content="https://mustafakamoona.github.io/instrumentation.html">
+<meta property="og:image" content="https://mustafakamoona.github.io/assets/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </nav>
+</header>
+<section class="page-head lab-head">
+  <div class="wrap">
+    <span class="overline">Engineering tools · Instrumentation Lab</span>
+    <h1>Oil &amp; Gas Instrumentation Lab</h1>
+    <p>Process measurement, instrumentation, control systems and practical engineering tools: interactive calculators, a working 24 VDC loop simulator and short reference notes for instrument, control and maintenance engineers.</p>
+  </div>
+</section>
+<main id="main">
+<div class="wrap"><nav class="tool-switch" aria-label="Engineering tools sections"><a href="tools.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Power &amp; Control Calculators</span></a><a href="instrumentation.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>Oil &amp; Gas Instrumentation Lab</span></a></nav></div>
+<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html" aria-current="page">Overview &amp; symbols</a><a href="lab-signals.html">4–20 mA &amp; troubleshooting</a><a href="lab-loop.html">Loop simulator</a><a href="lab-process.html">Pressure · temperature · flow · level</a><a href="lab-control.html">Valves &amp; process control</a></nav></div>
+<section class="section">
+  <div class="wrap">
+    <div class="note-box safety"><b>Educational tools, not certified engineering software.</b> Results come from idealised textbook models. They do not certify intrinsic safety, hazardous-area suitability or field installation. For real work, follow the equipment datasheets and certificates, the applicable standards (for example the IEC 60079 series for hazardous areas), your company procedures and permit-to-work rules.</div>
+
+    <div class="section-head" style="margin-top:34px"><div><span class="overline">Modules</span><h2>What is in the lab</h2></div></div>
+    <div class="grid c3 lab-modules">
+      <a class="card" href="#basics"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-book"></use></svg></div><span class="mod-n">01</span><h3>Instrument basics &amp; symbols</h3><p>ISA-5.1 identification letters, tag examples and common P&amp;ID symbols.</p><span class="more">Below on this page <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-signals.html#lab-scale"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg></div><span class="mod-n">02</span><h3>4–20 mA calculators</h3><p>Signal scaling both ways, a live signal gauge, resistor conversion and voltage budgets.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-loop.html"><div class="card-icon amber"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg></div><span class="mod-n">03</span><h3>24 VDC loop simulator</h3><p>Build a two-wire loop on a canvas, wire it and see current, voltages and faults.</p><span class="more">Open the simulator <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-process.html#lab-pressure"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg></div><span class="mod-n">04</span><h3>Pressure &amp; differential pressure</h3><p>Gauge, absolute and differential pressure, unit conversion, hydrostatics and transmitter range.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-process.html#lab-temperature"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sunpanel"></use></svg></div><span class="mod-n">05</span><h3>Temperature instrumentation</h3><p>Pt100/Pt1000 resistance ↔ temperature (IEC 60751), RTD versus thermocouple.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-process.html#lab-flow"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-wave"></use></svg></div><span class="mod-n">06</span><h3>Flow measurement</h3><p>DP flow and square-root extraction, low-flow cut-off, volumetric and mass flow conversion.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-process.html#lab-level"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-layers"></use></svg></div><span class="mod-n">07</span><h3>Level measurement</h3><p>Hydrostatic level with open tanks, dry legs and wet legs; transmitter LRV/URV.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-control.html#lab-valve"><div class="card-icon amber"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-tools"></use></svg></div><span class="mod-n">08</span><h3>Control valves &amp; positioners</h3><p>4–20 mA travel command, fail action and inherent flow characteristics.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-signals.html#lab-diag"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-review"></use></svg></div><span class="mod-n">09</span><h3>Troubleshooting</h3><p>Signal-level interpretation using NAMUR NE43 bands and a structured loop-check guide.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="lab-control.html#lab-pid"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-loop"></use></svg></div><span class="mod-n">10</span><h3>Process control simulation</h3><p>First-order-plus-dead-time process with a PI/PID controller: setpoint and disturbance response.</p><span class="more">Open <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="basics">
+  <div class="wrap">
+    <div class="section-head"><div><span class="overline">Module 01</span><h2>Instrument basics &amp; symbols</h2>
+    <p>Instrument tags tell you what is measured and what the device does. The letters below follow ANSI/ISA-5.1. Exact tag formats (prefixes, area codes, loop numbering) vary between plants and projects, so always check the project&rsquo;s P&amp;ID legend sheet.</p></div></div>
+
+    <div class="grid c2">
+      <div>
+        <h3>How to read a tag</h3>
+        <div class="tag-anatomy" role="img" aria-label="Tag PIT-101: P is the measured variable pressure, I and T are functions indicate and transmit, 101 is the loop number">
+          <div><b>P</b><span>measured variable<br>(pressure)</span></div>
+          <div><b>I T</b><span>functions<br>(indicate, transmit)</span></div>
+          <div><b>-101</b><span>loop number</span></div>
+        </div>
+        <div class="table-wrap"><table class="compare" style="margin-top:16px">
+          <caption class="sr-only">ISA-5.1 first letters</caption>
+          <thead><tr><th scope="col">First letter</th><th scope="col">Measured / initiating variable</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>Analysis (e.g. O₂, H₂S, pH, conductivity analysers)</td></tr>
+            <tr><th scope="row">F</th><td>Flow rate</td></tr>
+            <tr><th scope="row">L</th><td>Level</td></tr>
+            <tr><th scope="row">P</th><td>Pressure or vacuum</td></tr>
+            <tr><th scope="row">T</th><td>Temperature</td></tr>
+            <tr><th scope="row">W / Z / S</th><td>Weight or force / position / speed or frequency</td></tr>
+            <tr><th scope="row">PD, TD</th><td>Modifier D: differential (e.g. PDT = differential-pressure transmitter)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Succeeding letters (functions)</h3>
+        <div class="table-wrap"><table class="compare">
+          <caption class="sr-only">ISA-5.1 succeeding letters</caption>
+          <thead><tr><th scope="col">Letter</th><th scope="col">Function</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E</th><td>Primary element / sensor (e.g. TE thermowell sensor, FE orifice plate)</td></tr>
+            <tr><th scope="row">T</th><td>Transmit (sends a signal, e.g. 4–20 mA)</td></tr>
+            <tr><th scope="row">I</th><td>Indicate (local or remote display)</td></tr>
+            <tr><th scope="row">C</th><td>Control (e.g. PIC, LIC: a controller)</td></tr>
+            <tr><th scope="row">S</th><td>Switch (discrete on/off, e.g. PSH pressure switch high)</td></tr>
+            <tr><th scope="row">A + H/L</th><td>Alarm high / low (e.g. LAHH level alarm high-high)</td></tr>
+            <tr><th scope="row">V</th><td>Valve, damper or final element (e.g. FV flow control valve)</td></tr>
+            <tr><th scope="row">G / Y</th><td>Glass or gauge viewing device / relay, compute or convert (e.g. I/P converter)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Common tags in oil &amp; gas production</h3>
+    <div class="tag-grid">
+      <div><b>PT / PIT</b><span>Pressure transmitter / pressure indicating transmitter (with local display)</span></div>
+      <div><b>PI</b><span>Pressure indicator: local gauge, no transmitted signal</span></div>
+      <div><b>PDT / PDIT</b><span>Differential-pressure transmitter (filters, flow, level)</span></div>
+      <div><b>PSH / PSL</b><span>Pressure switch high / low: discrete contact, not a continuous signal</span></div>
+      <div><b>TE · TT / TIT</b><span>Temperature element (RTD or thermocouple) and its transmitter</span></div>
+      <div><b>FE · FT / FIT</b><span>Flow element (orifice, Coriolis tube…) and flow transmitter</span></div>
+      <div><b>LT / LIT · LG</b><span>Level transmitter · level gauge (sight glass)</span></div>
+      <div><b>PIC · TIC · FIC · LIC</b><span>Indicating controllers (usually functions in a DCS or PLC)</span></div>
+      <div><b>FV · LV · PV</b><span>Control valves (final elements) of the corresponding loops</span></div>
+      <div><b>PSV</b><span>Pressure safety valve: a mechanical relief device, not part of the control loop</span></div>
+    </div>
+
+    <h3 style="margin-top:30px">P&amp;ID symbols (ISA-5.1 style)</h3>
+    <div class="sym-grid">
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Circle: discrete instrument, field mounted"><circle cx="60" cy="42" r="26" class="isa"/><text x="60" y="40" text-anchor="middle" class="isa-t">PIT</text><text x="60" y="54" text-anchor="middle" class="isa-n">101</text></svg><figcaption>Field-mounted instrument</figcaption></figure>
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Circle with horizontal line: instrument in the main control room, accessible to the operator"><circle cx="60" cy="42" r="26" class="isa"/><line x1="34" y1="42" x2="86" y2="42" class="isa"/><text x="60" y="36" text-anchor="middle" class="isa-t">PI</text><text x="60" y="57" text-anchor="middle" class="isa-n">101</text></svg><figcaption>Main control room, operator-accessible</figcaption></figure>
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Circle with dashed horizontal line: not normally accessible, behind the panel"><circle cx="60" cy="42" r="26" class="isa"/><line x1="34" y1="42" x2="86" y2="42" class="isa dashed"/><text x="60" y="36" text-anchor="middle" class="isa-t">PY</text><text x="60" y="57" text-anchor="middle" class="isa-n">101</text></svg><figcaption>Behind panel / not normally accessible</figcaption></figure>
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Circle inside a square: shared display or shared control, such as a DCS function"><rect x="32" y="14" width="56" height="56" class="isa"/><circle cx="60" cy="42" r="26" class="isa"/><line x1="34" y1="42" x2="86" y2="42" class="isa"/><text x="60" y="36" text-anchor="middle" class="isa-t">PIC</text><text x="60" y="57" text-anchor="middle" class="isa-n">101</text></svg><figcaption>Shared display / control (DCS)</figcaption></figure>
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Diamond inside a square: programmable logic controller function"><rect x="32" y="14" width="56" height="56" class="isa"/><path d="M60,16 L86,42 L60,68 L34,42 Z" class="isa"/><text x="60" y="46" text-anchor="middle" class="isa-t">LSH</text></svg><figcaption>PLC function</figcaption></figure>
+      <figure><svg viewBox="0 0 120 90" role="img" aria-label="Hexagon: computer function"><path d="M42,16 H78 L92,42 L78,68 H42 L28,42 Z" class="isa"/><text x="60" y="46" text-anchor="middle" class="isa-t">FY</text></svg><figcaption>Computer function</figcaption></figure>
+    </div>
+    <div class="line-legend">
+      <div><svg viewBox="0 0 160 24" aria-hidden="true"><line x1="6" y1="12" x2="154" y2="12" class="isa"/></svg><span>Process connection / instrument supply</span></div>
+      <div><svg viewBox="0 0 160 24" aria-hidden="true"><line x1="6" y1="12" x2="154" y2="12" class="isa dashed"/></svg><span>Electrical signal (e.g. 4–20 mA)</span></div>
+      <div><svg viewBox="0 0 160 24" aria-hidden="true"><line x1="6" y1="12" x2="154" y2="12" class="isa"/><path d="M70,18 l8,-12 M80,18 l8,-12" class="isa"/></svg><span>Pneumatic signal</span></div>
+      <div><svg viewBox="0 0 160 24" aria-hidden="true"><line x1="6" y1="12" x2="154" y2="12" class="isa"/><circle cx="60" cy="12" r="4" class="isa fillbg"/><circle cx="100" cy="12" r="4" class="isa fillbg"/></svg><span>Data link / software link</span></div>
+      <div><svg viewBox="0 0 160 24" aria-hidden="true"><line x1="6" y1="12" x2="154" y2="12" class="isa"/><path d="M74,6 l10,12 M84,6 l-10,12" class="isa"/></svg><span>Capillary tube (filled system)</span></div>
+    </div>
+    <p class="table-caption">Line symbols as commonly used from ANSI/ISA-5.1. The 2009 revision changed some line definitions, and many projects use their own legend sheet, which always takes precedence.</p>
+
+    <h3 style="margin-top:30px">Two-wire, three-wire and four-wire transmitters</h3>
+    <div class="table-wrap"><table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col">2-wire (loop-powered)</th><th scope="col">3-wire</th><th scope="col">4-wire (separately powered)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Power</th><td>From the 4–20 mA loop itself</td><td>Separate supply, common 0 V with the signal</td><td>Separate supply (often mains or 24 V), isolated signal pair</td></tr>
+        <tr><th scope="row">Signal</th><td>The device regulates the loop current</td><td>Current sourced on a third wire</td><td>Active or passive 4–20 mA output</td></tr>
+        <tr><th scope="row">Typical devices</th><td>Pressure, DP, temperature, most level transmitters</td><td>Some sensors and low-power analysers</td><td>Analysers, magnetic and Coriolis flowmeters, radar with high power demand</td></tr>
+        <tr><th scope="row">Key check</th><td>Enough voltage left at the terminals at maximum current</td><td>Shared 0 V and grounding</td><td>Do not power an active output from an active AI as well</td></tr>
+      </tbody>
+    </table></div>
+    <p class="table-caption">The loop simulator models the two-wire (loop-powered) case.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Mustafa A. Kamoona</h4>
+        <p>Electrical engineer and Ph.D. researcher in Electrical Power Systems at Universidad de Sevilla, working on hybrid AC/DC distribution networks, power electronics and intelligent control.</p>
+        <div class="footer-icons"><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-orcid"></use></svg></a><a href="https://github.com/MustafaKamoona" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-github"></use></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=58074007400" target="_blank" rel="noopener noreferrer" aria-label="Scopus"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-scopus"></use></svg></a><a href="https://ieeexplore.ieee.org/author/559897141330748" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-ieee"></use></svg></a><a href="https://openalex.org/A5130604963" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="software.html">Software &amp; Data</a></li>
+          <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Profile</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Professional Experience</a></li>
+          <li><a href="service.html">Academic Service</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-close"></use></svg></button>
+  <img src="data:," alt="">
+  <p></p>
+</dialog>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4–20 mA Calculators & Troubleshooting | Instrumentation Lab</title>
+<meta name="description" content="4–20 mA scaling, loop voltage budget, 250 Ω / 500 Ω conversion and NAMUR NE43 signal diagnostics, with a loop troubleshooting guide.">
+<meta name="author" content="Mustafa A. Kamoona">
+<link rel="canonical" href="https://mustafakamoona.github.io/lab-signals.html">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa A. Kamoona">
+<meta property="og:title" content="4–20 mA Calculators & Troubleshooting | Instrumentation Lab">
+<meta property="og:description" content="4–20 mA scaling, loop voltage budget, 250 Ω / 500 Ω conversion and NAMUR NE43 signal diagnostics, with a loop troubleshooting guide.">
+<meta property="og:url" content="https://mustafakamoona.github.io/lab-signals.html">
+<meta property="og:image" content="https://mustafakamoona.github.io/assets/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </nav>
+</header>
+<section class="page-head lab-head">
+  <div class="wrap">
+    <span class="overline">Instrumentation Lab · Modules 02 &amp; 09</span>
+    <h1>4–20 mA signals &amp; troubleshooting</h1>
+    <p>Scale signals in both directions, check the 24 VDC voltage budget, convert currents to voltages and interpret abnormal loop currents.</p>
+  </div>
+</section>
+<main id="main">
+<div class="wrap"><nav class="tool-switch" aria-label="Engineering tools sections"><a href="tools.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Power &amp; Control Calculators</span></a><a href="instrumentation.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>Oil &amp; Gas Instrumentation Lab</span></a></nav></div>
+<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html">Overview &amp; symbols</a><a href="lab-signals.html" aria-current="page">4–20 mA &amp; troubleshooting</a><a href="lab-loop.html">Loop simulator</a><a href="lab-process.html">Pressure · temperature · flow · level</a><a href="lab-control.html">Valves &amp; process control</a></nav></div>
+<section class="section">
+  <div class="wrap">
+    <div class="tabs" data-tabs data-tabs-hash>
+      <div class="tablist" role="tablist" aria-label="Signal tools">
+        <button role="tab" id="t-scale" aria-controls="lab-scale" aria-selected="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>4–20 mA scaling</span></button>
+        <button role="tab" id="t-budget" aria-controls="lab-budget" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Loop voltage budget</span></button>
+        <button role="tab" id="t-res" aria-controls="lab-res" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-chip"></use></svg><span>Resistor &amp; voltage</span></button>
+        <button role="tab" id="t-diag" aria-controls="lab-diag" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-review"></use></svg><span>Signal diagnostics</span></button>
+        <button role="tab" id="t-trouble" aria-controls="lab-trouble" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-tools"></use></svg><span>Troubleshooting guide</span></button>
+      </div>
+
+      <!-- ===================== scaling -->
+      <div class="tabpanel" role="tabpanel" id="lab-scale" aria-labelledby="t-scale">
+        <div class="tool-head"><h2>4–20 mA signal scaling</h2><p>Convert between loop current and process value for a <b>linear</b> transmitter. For DP flow with square-root extraction, use the flow module.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="scale" novalidate>
+            <div class="two"><label class="field"><span class="flabel">Example scenario</span><select name="kind"><option value="PIT">PIT: pressure 0–10 bar</option><option value="TIT">TIT: temperature −50…150 °C</option><option value="FIT">FIT: flow 0–250 m³/h (linear output)</option><option value="LIT">LIT: level 0–100 %</option></select></label>
+            <label class="field"><span class="flabel">Tag</span><input name="tag" type="text" maxlength="20" value="PIT-101"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Lower range value (LRV) <span class="unit">at 4 mA</span></span><input name="lrv" type="number" step="any" value="0"></label>
+            <label class="field"><span class="flabel">Upper range value (URV) <span class="unit">at 20 mA</span></span><input name="urv" type="number" step="any" value="10"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Engineering unit</span><input name="unit" type="text" maxlength="12" value="bar"></label>
+            <label class="field"><span class="flabel">Direction</span><select name="dir"><option value="toPv">Current → process value</option><option value="toI">Process value → current</option></select></label></div>
+            <label class="field" data-dir="toPv"><span class="flabel">Measured current <span class="unit">mA</span></span><input name="I" type="number" step="any" min="0" value="12"></label>
+            <label class="field" data-dir="toI" hidden><span class="flabel">Process value <span class="unit">engineering unit</span></span><input name="pv" type="number" step="any" value="5"></label>
+            <label class="check"><input type="checkbox" name="reversed"> Reversed range (URV &lt; LRV), only if the transmitter is deliberately configured that way</label>
+            <div class="btn-row"><button class="btn primary" type="submit">Calculate</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Enter values and press <b>Calculate</b>.</div></div>
+        </div>
+        <details class="method"><summary>Formulas &amp; assumptions</summary>
+          <p class="eq">PV = LRV + (I − 4) / 16 × (URV − LRV) &nbsp;·&nbsp; I = 4 + 16 × (PV − LRV) / (URV − LRV) &nbsp;·&nbsp; % span = (I − 4) / 16 × 100</p>
+          <ul><li>Linear output, no damping, no square-root or custom curve in the transmitter or the AI.</li><li>Outside 4–20 mA the transmitter saturates or signals a fault; such readings are not valid process values. The gauge shows NAMUR NE43 bands as a common reference.</li></ul>
+        </details>
+      </div>
+
+      <!-- ===================== budget -->
+      <div class="tabpanel" role="tabpanel" id="lab-budget" aria-labelledby="t-budget" hidden>
+        <div class="tool-head"><h2>24 VDC loop voltage budget</h2><p>Check that a two-wire transmitter keeps enough voltage at its terminals at the highest loop current.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="budget" novalidate>
+            <div class="two"><label class="field"><span class="flabel">Supply voltage <span class="unit">V DC</span></span><input name="Vs" type="number" step="any" value="24"></label>
+            <label class="field"><span class="flabel">Receiver / AI resistance <span class="unit">Ω</span></span><input name="Rrx" type="number" step="any" value="250"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Transmitter minimum voltage <span class="unit">V (datasheet)</span></span><input name="Vmin" type="number" step="any" value="10.5"></label>
+            <label class="field"><span class="flabel">Transmitter maximum voltage <span class="unit">V (optional)</span></span><input name="Vmax" type="number" step="any" value="42"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Cable length <span class="unit">m (one way)</span></span><input name="len" type="number" step="any" value="500"></label>
+            <label class="field"><span class="flabel">Conductor resistance <span class="unit">Ω/km</span></span><input name="ohmkm" type="number" step="any" value="36.7"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Other series resistance <span class="unit">Ω (e.g. barrier)</span></span><input name="Rother" type="number" step="any" value="0"></label>
+            <label class="field"><span class="flabel">Barrier / isolator drop <span class="unit">V</span></span><input name="Vdrop" type="number" step="any" value="0"></label></div>
+            <div class="two"><label class="field"><span class="flabel">Operating current <span class="unit">mA</span></span><input name="I" type="number" step="any" value="20"></label>
+            <label class="field"><span class="flabel">Worst-case current <span class="unit">mA (high alarm)</span></span><input name="Iw" type="number" step="any" value="22"></label></div>
+            <div class="btn-row"><button class="btn primary" type="submit">Calculate</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Enter values and press <b>Calculate</b>.</div></div>
+        </div>
+        <details class="method"><summary>Formulas &amp; assumptions</summary>
+          <p class="eq">V<sub>supply</sub> = V<sub>tx</sub> + I · (R<sub>AI</sub> + R<sub>cable</sub> + R<sub>other</sub>) + V<sub>drop</sub> &nbsp;·&nbsp; R<sub>max</sub> = (V<sub>supply</sub> − V<sub>drop</sub> − V<sub>min</sub>) / I<sub>max</sub> &nbsp;·&nbsp; R<sub>cable</sub> = 2 × length × Ω/km</p>
+          <ul><li>Single series loop with a two-wire transmitter. Use the transmitter datasheet for V<sub>min</sub>: it differs between models and options (HART, display, approvals).</li>
+          <li>Size for the highest current the device can produce, typically its upscale alarm (≥ 21 mA under NE43, often about 22 mA), not just 20 mA.</li>
+          <li>Barrier and isolator values here are simple series approximations. Use the manufacturer&rsquo;s data for the actual voltage available to the field.</li></ul>
+        </details>
+      </div>
+
+      <!-- ===================== resistor -->
+      <div class="tabpanel" role="tabpanel" id="lab-res" aria-labelledby="t-res" hidden>
+        <div class="tool-head"><h2>Resistor &amp; voltage conversion</h2><p>A current through a precision resistor gives a voltage: 250 Ω turns 4–20 mA into 1–5 V, and 500 Ω into 2–10 V.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="res" novalidate>
+            <div class="two"><label class="field"><span class="flabel">Resistance <span class="unit">Ω</span></span><input name="R" type="number" step="any" value="250"></label>
+            <label class="field"><span class="flabel">Power rating <span class="unit">W</span></span><input name="W" type="number" step="any" value="0.25"></label></div>
+            <label class="field"><span class="flabel">Worst-case current <span class="unit">mA</span></span><input name="Iw" type="number" step="any" value="22"></label>
+            <fieldset class="sub"><legend>Measured values (optional)</legend>
+              <div class="two"><label class="field"><span class="flabel">Voltage <span class="unit">V</span></span><input name="Vm" type="number" step="any" value="3"></label>
+              <label class="field"><span class="flabel">Current <span class="unit">mA</span></span><input name="Im" type="number" step="any" value="12"></label></div>
+            </fieldset>
+            <div class="btn-row"><button class="btn primary" type="submit">Calculate</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Enter values and press <b>Calculate</b>.</div></div>
+        </div>
+        <details class="method"><summary>Connection assumptions</summary>
+          <figure class="mini-diagram"><svg viewBox="0 0 520 120" role="img" aria-label="Series loop: 24 V supply positive to transmitter positive, transmitter negative to the 250 ohm resistor, resistor to supply negative; a voltmeter is connected across the resistor.">
+            <rect x="20" y="40" width="70" height="40" rx="6" class="d-box"/><text x="55" y="65" text-anchor="middle" class="d-t">24 V</text>
+            <rect x="200" y="40" width="80" height="40" rx="6" class="d-box"/><text x="240" y="65" text-anchor="middle" class="d-t">2-wire TX</text>
+            <path d="M380,60 l8,0 l5,-9 l8,18 l8,-18 l8,18 l8,-18 l5,9 l8,0" class="d-line"/><text x="410" y="40" text-anchor="middle" class="d-t">250 Ω</text>
+            <path d="M90,52 H200 M280,52 H380 M438,60 H480 V100 H55 V80" class="d-line"/>
+            <circle cx="410" cy="100" r="12" class="d-box"/><text x="410" y="104" text-anchor="middle" class="d-t">V</text><path d="M380,60 V100 H398 M422,100 H438 V60" class="d-line dashed"/>
+            <text x="140" y="46" class="d-s">+</text><text x="330" y="46" class="d-s">I (4–20 mA)</text></svg></figure>
+          <ul><li>The resistor is in series with the loop, and the voltage is read across it by a high-impedance input (voltmeter or 1–5 V AI). The voltage then follows Ohm&rsquo;s law: V = I · R.</li>
+          <li>Use a precision, low-temperature-coefficient resistor; its tolerance adds directly to the measurement error.</li>
+          <li>The 50 % power guideline is a common rule of thumb, not a standard requirement; check the resistor&rsquo;s derating curve for its ambient temperature.</li></ul>
+        </details>
+      </div>
+
+      <!-- ===================== diagnostics -->
+      <div class="tabpanel" role="tabpanel" id="lab-diag" aria-labelledby="t-diag" hidden>
+        <div class="tool-head"><h2>Signal diagnostics</h2><p>Interpret a measured loop current against configurable thresholds. The defaults are the NAMUR NE43 signal levels.</p></div>
+        <div class="tool-grid">
+          <form class="tool-form" data-lab="diag" novalidate>
+            <label class="field"><span class="flabel">Measured loop current <span class="unit">mA</span></span><input name="I" type="number" step="any" min="0" value="3.5"></label>
+            <fieldset class="sub"><legend>Thresholds (device-specific; defaults per NE43)</legend>
+              <div class="two"><label class="field"><span class="flabel">Open-circuit below <span class="unit">mA</span></span><input name="open" type="number" step="any" value="0.5"></label>
+              <label class="field"><span class="flabel">Low failure ≤ <span class="unit">mA</span></span><input name="failLow" type="number" step="any" value="3.6"></label></div>
+              <div class="two"><label class="field"><span class="flabel">Low measurement limit <span class="unit">mA</span></span><input name="measLow" type="number" step="any" value="3.8"></label>
+              <label class="field"><span class="flabel">High measurement limit <span class="unit">mA</span></span><input name="measHigh" type="number" step="any" value="20.5"></label></div>
+              <div class="two"><label class="field"><span class="flabel">High failure ≥ <span class="unit">mA</span></span><input name="failHigh" type="number" step="any" value="21"></label>
+              <label class="field"><span class="flabel">Implausibly high above <span class="unit">mA</span></span><input name="implausible" type="number" step="any" value="24"></label></div>
+            </fieldset>
+            <div class="btn-row"><button class="btn primary" type="submit">Interpret</button><button class="btn" type="button" data-example>Example</button><button class="btn" type="reset">Reset</button></div>
+          </form>
+          <div class="tool-out" aria-live="polite"><div class="out-empty">Enter a current and press <b>Interpret</b>.</div></div>
+        </div>
+        <details class="method"><summary>About NAMUR NE43</summary>
+          <ul><li>NAMUR recommendation NE43 defines the 3.8–20.5 mA range for measurement information and ≤ 3.6 mA or ≥ 21.0 mA for failure information, so that a host can tell a device fault from a real process value. The bands between 3.6–3.8 mA and 20.5–21.0 mA are not assigned.</li>
+          <li>Not every transmitter is configured to NE43. Many offer vendor-specific saturation and alarm levels (for example 3.75 mA or 21.75 mA). Enter the levels configured in your device and AI channel.</li>
+          <li>The open-circuit and implausible thresholds are practical screening values used here, not NE43 values.</li></ul>
+        </details>
+      </div>
+
+      <!-- ===================== troubleshooting guide -->
+      <div class="tabpanel" role="tabpanel" id="lab-trouble" aria-labelledby="t-trouble" hidden>
+        <div class="tool-head"><h2>4–20 mA loop troubleshooting guide</h2><p>A structured sequence for a two-wire loop. Follow your site&rsquo;s isolation, hazardous-area and permit-to-work procedures before opening any junction box or using test equipment.</p></div>
+        <ol class="steps">
+          <li><b>Compare both ends.</b> Is the value wrong only in the DCS/PLC, or also on the transmitter&rsquo;s local display? A correct local display points to wiring, scaling or the AI channel.</li>
+          <li><b>Check the configuration.</b> Do the transmitter LRV/URV and units match the AI scaling? Is the transmitter linear, or using a square-root or custom output? Is it in fixed-current or simulation mode?</li>
+          <li><b>Measure the loop current</b> in series (or with a clamp meter or a calibrator with a loop-check function). Compare it with the expected current from the scaling calculator.</li>
+          <li><b>Measure the terminal voltage</b> at the transmitter while it outputs a high current. It must stay above the datasheet minimum; see the voltage-budget tool.</li>
+          <li><b>Check polarity and terminations:</b> reversed pairs, loose terminals, corroded or wet junction boxes, damaged cable, open fuses in terminals or barriers.</li>
+          <li><b>Check grounding and shielding:</b> shield grounded at one end only (per project standard), no unintended second ground creating a ground loop.</li>
+          <li><b>Read the device diagnostics</b> (local menu, HART communicator or asset-management system) before replacing anything.</li>
+        </ol>
+        <div class="table-wrap"><table class="compare">
+          <thead><tr><th scope="col">Symptom</th><th scope="col">Common causes to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0 mA / channel open</th><td>Broken or loose wire, open fuse, supply off, transmitter reversed, failed transmitter</td></tr>
+            <tr><th scope="row">≤ 3.6 mA</th><td>Transmitter downscale alarm (sensor fault), fixed-current mode, insufficient voltage</td></tr>
+            <tr><th scope="row">Stuck at a constant value</th><td>Fixed-current/simulation mode, plugged impulse line, frozen or blocked sensor, value held in the DCS</td></tr>
+            <tr><th scope="row">High readings clipped</th><td>Too much loop resistance or too low a supply: the transmitter cannot reach the higher currents</td></tr>
+            <tr><th scope="row">≥ 21 mA</th><td>Transmitter upscale alarm, sensor burnout set upscale, short across the transmitter terminals</td></tr>
+            <tr><th scope="row">Noisy or jumping signal</th><td>Shield or grounding problem, ground loop, nearby VFD cables, moisture in junction boxes, damping too low</td></tr>
+            <tr><th scope="row">Offset at all values</th><td>Zero shift, wrong LRV, mounting-position effect (DP), impulse-line liquid head</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-caption">General guidance only; manufacturer manuals and site procedures take precedence. Try the faulty examples in the <a href="lab-loop.html">loop simulator</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Mustafa A. Kamoona</h4>
+        <p>Electrical engineer and Ph.D. researcher in Electrical Power Systems at Universidad de Sevilla, working on hybrid AC/DC distribution networks, power electronics and intelligent control.</p>
+        <div class="footer-icons"><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-orcid"></use></svg></a><a href="https://github.com/MustafaKamoona" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-github"></use></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=58074007400" target="_blank" rel="noopener noreferrer" aria-label="Scopus"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-scopus"></use></svg></a><a href="https://ieeexplore.ieee.org/author/559897141330748" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-ieee"></use></svg></a><a href="https://openalex.org/A5130604963" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="software.html">Software &amp; Data</a></li>
+          <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Profile</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Professional Experience</a></li>
+          <li><a href="service.html">Academic Service</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-close"></use></svg></button>
+  <img src="data:," alt="">
+  <p></p>
+</dialog>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/instcalc.js" defer></script>
+<script src="assets/js/lab.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
+</body>
+</html>

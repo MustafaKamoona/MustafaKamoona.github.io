@@ -15,7 +15,12 @@ publications.html     Publication list (rendered from data/publications.json), f
 software.html         Research project -> publication -> software -> dataset
 experience.html       Professional engineering background
 insights.html         Engineering explainers and comparison tables
-tools.html            Engineering Tools (five interactive calculators)
+tools.html            Engineering Tools: Power & Control Calculators (five calculators)
+instrumentation.html  Oil & Gas Instrumentation Lab: overview, ISA-5.1 tags and symbols
+lab-signals.html      4–20 mA scaling, loop voltage budget, resistor conversion, NE43 diagnostics, troubleshooting
+lab-loop.html         Interactive 24 VDC two-wire loop simulator (build, wire, solve, save/export)
+lab-process.html      Pressure, temperature (Pt100/Pt1000), DP flow and hydrostatic level tools
+lab-control.html      Control valve command/characteristics and FOPDT + PI/PID simulator
 service.html          Peer review, membership, collaborations
 cv.html               CV (placeholder until a PDF is added)
 contact.html          Email, research profiles, social link
@@ -26,8 +31,10 @@ scripts/
   orcid_sync.py       ORCID comparison / update / render tool (Python standard library only)
   test_orcid_sync.py  Offline unit tests for the sync logic
 tests/
-  engcalc.test.html   Browser test page for the calculator library (open via a local server)
+  engcalc.test.html   Browser tests for the power & control calculators
   make_reference.py   Generates tests/reference.json with NumPy/SciPy (independent references)
+  instcalc.test.html  Browser tests for the instrumentation library and the loop simulator
+  make_inst_reference.py  Generates tests/inst_reference.json (independent references)
 .github/workflows/
   orcid-check.yml     Weekly read-only ORCID check (never commits)
 assets/
@@ -36,6 +43,10 @@ assets/
   js/charts.js        SVG charts (bar, stacked, line, donut); data in each chart's JSON block
   js/engcalc.js       Calculation library for the Engineering Tools (pure functions)
   js/tools.js         Engineering Tools user interface
+  js/instcalc.js      Instrumentation calculation library (pure functions)
+  js/lab.js           Instrumentation Lab forms and visualisations
+  js/loopsim.js       Loop simulator model, solver and JSON file format (pure functions)
+  js/loopsim-ui.js    Loop simulator SVG editor
   js/analytics.js     Cloudflare Web Analytics loader (inactive until a token is added)
   figures/            Figures from the author's open-access journal articles (WebP)
   images/             Portrait, favicon, social card
@@ -63,20 +74,38 @@ The workflow `.github/workflows/orcid-check.yml` runs every Monday, and can also
 (Actions → *ORCID publication check* → *Run workflow*). It only reads ORCID: it never commits or deploys.
 If ORCID lists works that are not on the site, the run fails, GitHub notifies you, and the job summary lists them.
 
-## Engineering Tools
+## Engineering Tools and Instrumentation Lab
 
-The calculations live in `assets/js/engcalc.js`. To re-run the numerical tests:
+Calculations live in pure-function libraries (`engcalc.js`, `instcalc.js`, `loopsim.js`), separate from the user
+interface. To re-run the numerical tests:
 
 ```bash
-python tests/make_reference.py         # regenerate references (needs numpy, scipy)
-python -m http.server 8000             # then open http://localhost:8000/tests/engcalc.test.html
+python tests/make_reference.py         # power & control references (needs numpy, scipy)
+python tests/make_inst_reference.py    # instrumentation references
+python -m http.server 8000             # then open in a browser:
+#   http://localhost:8000/tests/engcalc.test.html
+#   http://localhost:8000/tests/instcalc.test.html
 ```
+
+The loop simulator solves a single DC series loop (one supply, at most one two-wire transmitter) and reports
+unsupported topologies instead of approximating them. It is educational and does not certify intrinsic safety.
+Circuit files use the format `mk-instrument-loop` v1 and are validated strictly on import.
 
 ## Visitor analytics (Cloudflare Web Analytics)
 
-Inactive until configured. In Cloudflare: *Web Analytics* → *Add a site* → hostname
-`mustafakamoona.github.io` → copy the `token` value from the JS snippet → paste it into `CF_TOKEN` in
-`assets/js/analytics.js` and commit. The token is a public site identifier, not a secret.
+**Status: inactive until you add a token.** Every public page already loads `assets/js/analytics.js`.
+
+1. Create a free Cloudflare account (or sign in) at <https://dash.cloudflare.com>.
+2. Open **Analytics & Logs → Web Analytics** and choose **Add a site**.
+3. Enter the hostname `mustafakamoona.github.io` (no DNS change and no hosting move are needed).
+4. Cloudflare shows a JavaScript snippet containing `data-cf-beacon='{"token": "…"}'`. Copy only the token value.
+5. Paste it into `CF_TOKEN` in `assets/js/analytics.js`, then commit and push. The token is a public site identifier, not a secret.
+6. Visit the live site in a normal browser window (privacy signals such as Global Privacy Control or Do Not Track
+   switch the beacon off). Within a few minutes the Web Analytics dashboard should show the visit.
+
+The private dashboard reports visits, page views, top pages, referrers, countries and browsers. Tool popularity is
+visible per page (`tools.html`, `lab-signals.html`, `lab-loop.html`, `lab-process.html`, `lab-control.html`).
+Cloudflare Web Analytics does not offer custom events, and nothing typed into the tools is sent.
 
 ## Editing notes
 

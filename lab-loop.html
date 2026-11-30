@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 VDC Loop Simulator | Instrumentation Lab</title>
+<meta name="description" content="Interactive 24 VDC two-wire 4–20 mA loop simulator: build a circuit, wire it and check current, voltages, polarity and under-voltage.">
+<meta name="author" content="Mustafa A. Kamoona">
+<link rel="canonical" href="https://mustafakamoona.github.io/lab-loop.html">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa A. Kamoona">
+<meta property="og:title" content="24 VDC Loop Simulator | Instrumentation Lab">
+<meta property="og:description" content="Interactive 24 VDC two-wire 4–20 mA loop simulator: build a circuit, wire it and check current, voltages, polarity and under-voltage.">
+<meta property="og:url" content="https://mustafakamoona.github.io/lab-loop.html">
+<meta property="og:image" content="https://mustafakamoona.github.io/assets/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </nav>
+</header>
+<section class="page-head lab-head">
+  <div class="wrap">
+    <span class="overline">Instrumentation Lab · Module 03</span>
+    <h1>24 VDC instrument loop simulator</h1>
+    <p>Build a two-wire 4–20 mA loop from components, wire the terminals and see the loop current, node voltages, receiver reading and faults, all calculated from your connections.</p>
+  </div>
+</section>
+<main id="main">
+<div class="wrap"><nav class="tool-switch" aria-label="Engineering tools sections"><a href="tools.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-bolt"></use></svg><span>Power &amp; Control Calculators</span></a><a href="instrumentation.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-gauge"></use></svg><span>Oil &amp; Gas Instrumentation Lab</span></a></nav></div>
+<div class="wrap"><nav class="lab-nav" aria-label="Instrumentation Lab modules"><a href="instrumentation.html">Overview &amp; symbols</a><a href="lab-signals.html">4–20 mA &amp; troubleshooting</a><a href="lab-loop.html" aria-current="page">Loop simulator</a><a href="lab-process.html">Pressure · temperature · flow · level</a><a href="lab-control.html">Valves &amp; process control</a></nav></div>
+<section class="section">
+  <div class="wrap">
+    <div class="note-box safety"><b>Educational simulator.</b> It solves one DC series loop with a two-wire current-output transmitter model. It is not a SPICE simulator, does not model HART communication or dynamic behaviour, and cannot certify intrinsic safety or field installations.</div>
+
+    <div class="ls" id="loopsim">
+      <div class="ls-toolbar" role="toolbar" aria-label="Simulator tools">
+        <div class="ls-palette" aria-label="Add component">
+          <span class="ls-lbl">Add</span>
+          <button class="btn sm" type="button" data-add="psu">+ 24 V supply</button>
+          <button class="btn sm" type="button" data-add="tx">+ Transmitter</button>
+          <button class="btn sm" type="button" data-add="ai">+ AI (PLC/DCS)</button>
+          <button class="btn sm" type="button" data-add="res">+ Resistor</button>
+          <button class="btn sm" type="button" data-add="cable">+ Cable</button>
+          <button class="btn sm" type="button" data-add="iso">+ Barrier / isolator</button>
+          <button class="btn sm" type="button" data-add="meter">+ Multimeter</button>
+          <button class="btn sm" type="button" data-add="gnd">+ Ground</button>
+        </div>
+        <div class="ls-actions">
+          <label class="sr-only" for="ls-ex">Example circuit</label>
+          <select id="ls-ex" data-examples>
+            <option value="correct">Example 1: correct 2-wire loop</option>
+            <option value="lowVoltage">Example 2: insufficient transmitter voltage</option>
+            <option value="open">Example 3: open circuit</option>
+            <option value="polarity">Example 4: reversed polarity</option>
+            <option value="hart">Example 5: HART-compatible loop concept</option>
+          </select>
+          <button class="btn sm primary" type="button" data-load-example>Load example</button>
+          <button class="btn sm" type="button" data-delete>Delete selected</button>
+          <button class="btn sm" type="button" data-clear>Clear</button>
+          <button class="btn sm" type="button" data-save><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-download"></use></svg> Save JSON</button>
+          <button class="btn sm" type="button" data-open><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-file"></use></svg> Open JSON</button>
+          <input type="file" accept="application/json,.json" hidden>
+          <button class="btn sm" type="button" data-export-svg>Export SVG</button>
+          <button class="btn sm" type="button" data-export-png>Export PNG</button>
+        </div>
+      </div>
+      <p class="ls-flash" role="status" aria-live="polite"></p>
+      <div class="ls-main">
+        <div class="ls-canvas-wrap">
+          <svg class="ls-canvas" viewBox="0 0 1000 620" role="application" aria-label="Loop editor canvas. Components and terminals are focusable: Enter on two terminals draws a wire, arrow keys move a component, Delete removes it."></svg>
+        </div>
+        <aside class="ls-side">
+          <div class="ls-props"></div>
+        </aside>
+      </div>
+      <div class="ls-results" aria-live="polite"></div>
+    </div>
+
+    <div class="grid c2" style="margin-top:28px">
+      <details class="method" open><summary>How to use</summary>
+        <ul>
+          <li><b>Add</b> components from the toolbar and <b>drag</b> them into place (touch works too).</li>
+          <li><b>Wire:</b> click or tap a terminal, then another terminal. Current must enter each device at its <b>+</b> terminal.</li>
+          <li><b>Select</b> a component to edit its parameters (supply voltage, transmitter range and process value, resistances, cable length…). Select a wire to delete it.</li>
+          <li>The circuit is solved after every change. Terminal voltages appear next to the terminals, and the loop current is shown under the supply.</li>
+          <li>Keyboard: Tab to a terminal and press Enter on two terminals to connect them; arrow keys move a selected component (Shift for larger steps); Delete removes it.</li>
+        </ul>
+      </details>
+      <details class="method" open><summary>Model &amp; assumptions</summary>
+        <ul>
+          <li><b>Topology:</b> one supply and at most one two-wire transmitter in a single series loop. Branches, several supplies or several transmitters are reported instead of being solved.</li>
+          <li><b>Transmitter:</b> drives I = 4 + 16 · (PV − LRV)/(URV − LRV), limited to its saturation levels, as long as its terminal voltage is at least V<sub>min</sub>. Otherwise the loop limits the current to (V − drops − V<sub>min</sub>)/R and the reading is wrong. Reverse connection is assumed to block current (reverse-polarity protection).</li>
+          <li><b>Cable:</b> one element representing the round-trip resistance of both conductors. <b>Barrier/isolator:</b> fixed drop plus series resistance (educational only).</li>
+          <li><b>Meters:</b> ideal voltmeter (no current); ammeter with an optional burden resistance, which must be in series.</li>
+          <li><b>HART:</b> only the loop-resistance condition is checked (typically ≥ 230–250 Ω; follow the device documentation). The FSK signal is not simulated.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Mustafa A. Kamoona</h4>
+        <p>Electrical engineer and Ph.D. researcher in Electrical Power Systems at Universidad de Sevilla, working on hybrid AC/DC distribution networks, power electronics and intelligent control.</p>
+        <div class="footer-icons"><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-orcid"></use></svg></a><a href="https://github.com/MustafaKamoona" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-github"></use></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=58074007400" target="_blank" rel="noopener noreferrer" aria-label="Scopus"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-scopus"></use></svg></a><a href="https://ieeexplore.ieee.org/author/559897141330748" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-ieee"></use></svg></a><a href="https://openalex.org/A5130604963" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="software.html">Software &amp; Data</a></li>
+          <li><a href="insights.html">Engineering Insights</a></li>
+          <li><a href="tools.html">Engineering Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Profile</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Professional Experience</a></li>
+          <li><a href="service.html">Academic Service</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
+      <span><a href="privacy.html">Privacy</a> · <a class="footer-social" href="https://www.instagram.com/mustafa.kkka/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-instagram"></use></svg> Instagram</a> · <a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-close"></use></svg></button>
+  <img src="data:," alt="">
+  <p></p>
+</dialog>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/instcalc.js" defer></script>
+<script src="assets/js/loopsim.js" defer></script>
+<script src="assets/js/loopsim-ui.js" defer></script>
+<script src="assets/js/analytics.js" defer></script>
+</body>
+</html>
