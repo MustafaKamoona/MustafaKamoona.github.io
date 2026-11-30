@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Mustafa A. Kamoona</title>
+<meta name="description" content="Research on hybrid AC/DC distribution networks, voltage-source converters, digital twins, online feedback optimisation and reinforcement learning, with selected figures and results.">
+<meta name="author" content="Mustafa A. Kamoona">
+<link rel="canonical" href="https://mustafakamoona.github.io/research.html">
+<meta name="theme-color" content="#0b1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa A. Kamoona">
+<meta property="og:title" content="Research | Mustafa A. Kamoona">
+<meta property="og:description" content="Research on hybrid AC/DC distribution networks, voltage-source converters, digital twins, online feedback optimisation and reinforcement learning, with selected figures and results.">
+<meta property="og:url" content="https://mustafakamoona.github.io/research.html">
+<meta property="og:image" content="https://mustafakamoona.github.io/assets/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MK</span><span>Mustafa A. Kamoona</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="about.html">About</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="publications.html">Publications</a></li><li><a href="software.html">Software &amp; Data</a></li><li><a href="experience.html">Experience</a></li><li><a href="insights.html">Insights</a></li><li><a href="service.html">Service</a></li><li><a href="cv.html">CV</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle colour theme"><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-moon"></use></svg><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sun"></use></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-menu"></use></svg></button>
+    </div>
+  </nav>
+</header>
+<section class="page-head">
+  <div class="wrap">
+    <span class="overline">Research</span>
+    <h1>Making low-voltage grids controllable</h1>
+    <p>Distribution networks were designed for one-way AC power flow. Rooftop PV, batteries, DC loads and EV chargers change that. My research asks how hybrid AC/DC networks and their power-electronic converters can be operated so these resources help the grid rather than overload it.</p>
+  </div>
+</section>
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="overline">Focus areas</span><h2>Research interests</h2>
+    <p>Eleven connected topics, from network architecture to the control algorithms that run on it.</p></div></div>
+    <div class="grid c3">
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-grid"></use></svg></div><h3>Hybrid AC/DC distribution networks</h3><p>Overlaying DC subgrids on existing AC feeders, linked by interlinking converters, to serve DC loads and sources with fewer conversion stages and to relieve congested AC feeders.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-wave"></use></svg></div><h3>Low-voltage electrical power systems</h3><p>Voltage regulation, feeder current limits, phase unbalance and losses in residential, commercial and industrial LV feeders, studied on the CIGRE European LV benchmark.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-chip"></use></svg></div><h3>Power electronics &amp; voltage-source converters</h3><p>Modelling and control of VSCs that set active and reactive power exchange between AC and DC sides, including dq-frame current control, PLL synchronisation and PWM.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-twin"></use></svg></div><h3>Digital twins for power systems</h3><p>Differential-algebraic models (PyDAE) used as a virtual network on which control settings are optimised and stress-tested across load scenarios before deployment.</p></div>
+      <div class="card"><div class="card-icon amber"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-filter"></use></svg></div><h3>Intelligent optimisation</h3><p>Metaheuristics such as Harris Hawks, Particle Swarm and Grey Wolf optimisation, with penalty-based constraint handling for converter setpoint synthesis and controller tuning.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-tools"></use></svg></div><h3>Model-based &amp; model-free control</h3><p>Contrasting controllers that rely on a network model with those that learn or adapt from measured input–output data, and understanding when each is appropriate.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-loop"></use></svg></div><h3>Online feedback optimisation</h3><p>Running an optimisation algorithm in closed loop with the physical grid: setpoints are updated from measurements at each step, enforcing operating limits without solving a full optimal power flow.</p></div>
+      <div class="card"><div class="card-icon amber"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-brain"></use></svg></div><h3>Reinforcement learning</h3><p>Deep Q-learning and multi-agent variants for voltage regulation and inverter control, with reward shaping designed around power-quality and constraint objectives.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-sunpanel"></use></svg></div><h3>Renewable energy integration</h3><p>Photovoltaic hosting in LV networks, including MPPT strategies (ANN-GWO) and converter control that limits the voltage rise caused by distributed generation.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-battery"></use></svg></div><h3>Battery energy storage systems</h3><p>Using storage flexibility in hybrid AC/DC networks while accounting for battery degradation, uncertainty reserves and network constraints.</p></div>
+      <div class="card"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></div><h3>Microgrid operation &amp; control</h3><p>Primary droop control, hierarchical and event-triggered secondary coordination, and islanded or grid-connected operation of hybrid AC/DC microgrids.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="figures">
+  <div class="wrap">
+    <div class="section-head"><div><span class="overline">Selected figures</span><h2>Architectures and control frameworks</h2>
+    <p>Original figures from my open-access journal articles, reproduced unaltered with full attribution. Select a figure to enlarge it.</p></div></div>
+    <div class="fig-grid">
+      <figure class="figure wide">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Design-oriented digital twin for hybrid AC/DC grid optimisation"><img src="assets/figures/access-2026-fig2-digital-twin-framework.webp" width="1800" height="712" loading="lazy" decoding="async" alt="Block diagram: CIGRE LV benchmark AC-side data and proposed DC subgrid data feed a PyDAE digital twin; HHO and PSO optimisers in a Python environment run online simulations against the twin; the optimal VSC setpoints are saved and configured as fixed values in decentralised controllers for eight VSCs, then verified offline across load scenarios."></button>
+  <figcaption><b>Design-oriented digital twin for hybrid AC/DC grid optimisation</b>The digital twin (PyDAE) is coupled with HHO and PSO optimisers; optimal VSC setpoints are stored and deployed as fixed values for decentralised operation, then validated offline across load scenarios.<span class="src">Fig. 2 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Hybrid AC/DC CIGRE low-voltage network"><img src="assets/figures/access-2026-fig1-hybrid-cigre-lv.webp" width="1800" height="1218" loading="lazy" decoding="async" alt="Single-line diagram of the hybrid AC/DC CIGRE European LV benchmark: residential, industrial and commercial AC feeders from a power station and main bus, with a DC link and DC buses connected to AC buses through eight voltage-source converters."></button>
+  <figcaption><b>Hybrid AC/DC CIGRE low-voltage network</b>Main block diagram of the hybrid AC/DC CIGRE LV network: an 800 V DC subgrid overlay connected to the residential, industrial and commercial AC feeders through eight VSCs.<span class="src">Fig. 1 · M. A. Kamoona &amp; J. M. Mauricio, <i>IEEE Access</i>, 2026 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a> · CC BY 4.0</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Fully hybrid AC/DC configuration (Topology-3)"><img src="assets/figures/eng-2026-fig4-topology-3.webp" width="1400" height="947" loading="lazy" decoding="async" alt="Single-line diagram of Topology-3: the CIGRE LV benchmark with residential, industrial and commercial feeders fully coupled through a DC link and multiple VSCs."></button>
+  <figcaption><b>Fully hybrid AC/DC configuration (Topology-3)</b>Proposed fully hybrid AC/DC configuration topology for the AC/DC CIGRE LV benchmark.<span class="src">Fig. 4 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Primary-level decentralised droop control of the VSCs"><img src="assets/figures/eng-2026-fig8-droop-control.webp" width="1400" height="849" loading="lazy" decoding="async" alt="Control block diagram of a voltage-source converter: per-phase droop equations generate current references from active power, reactive power and DC voltage, followed by current control with PLL and PWM driving the converter between the DC side and the AC side."></button>
+  <figcaption><b>Primary-level decentralised droop control of the VSCs</b>Each VSC derives its references from local measurements through droop characteristics feeding the inner current-control loops (PLL and PWM).<span class="src">Fig. 8 · M. A. Kamoona &amp; J. M. Mauricio, <i>Eng</i> (MDPI), 2026 · <a href="https://doi.org/10.3390/eng7040147" target="_blank" rel="noopener noreferrer">doi:10.3390/eng7040147</a> · CC BY 4.0</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Model-free online feedback optimisation architecture"><img src="assets/figures/rie-2026-fig3-ofo-architecture.webp" width="1800" height="1088" loading="lazy" decoding="async" alt="Architecture diagram: measured AC bus voltages, feeder currents and power at the point of interconnection feed an online feedback optimisation block (constraint check, dual-variable updates, gradient computation, projection) which sends active and reactive setpoints to the VSCs of the hybrid AC/DC CIGRE LV network."></button>
+  <figcaption><b>Model-free online feedback optimisation architecture</b>Measurements from the network drive constraint checks, dual-variable updates and projected gradient steps that output VSC active and reactive power setpoints — without an explicit network model.<span class="src">Fig. 3 · M. A. Kamoona et al., <i>Results in Engineering</i>, 2026 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a> · CC BY-NC-ND, reproduced unmodified</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: Proposed 9-bus hybrid AC/DC microgrid"><img src="assets/figures/epsr-2026-fig1-9-bus-microgrid.webp" width="1400" height="1526" loading="lazy" decoding="async" alt="Single-line diagram of a 9-bus hybrid AC/DC microgrid with commercial and industrial buses, balanced and unbalanced loads, a DC-AC inverter controlled by the ANN-HHO framework, and a 100 kW PV array with ANN-GWO MPPT and a DC-DC converter."></button>
+  <figcaption><b>Proposed 9-bus hybrid AC/DC microgrid</b>Test system with balanced and unbalanced loads and a 100 kW PV subsystem interfaced through a DC/AC inverter controlled by the ANN–HHO framework.<span class="src">Fig. 1 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
+</figure>
+      <figure class="figure">
+  <button class="fig-img" type="button" aria-label="Enlarge figure: ANN–HHO controller structure"><img src="assets/figures/epsr-2026-fig3-ann-hho-structure.webp" width="1800" height="1262" loading="lazy" decoding="async" alt="Neural-network diagram: inputs (bus powers and total losses) feed hidden layers and an output neuron producing the inverter control signal; weights are updated by an enhanced HHO algorithm implemented in a MATLAB script linked to the Simulink microgrid model."></button>
+  <figcaption><b>ANN–HHO controller structure</b>Neural-network controller whose weights are tuned by the enhanced Harris Hawks Optimiser using multi-objective fitness functions and operating constraints.<span class="src">Fig. 3 · M. A. Kamoona et al., <i>Electric Power Systems Research</i>, 2026 · <a href="https://doi.org/10.1016/j.epsr.2026.113273" target="_blank" rel="noopener noreferrer">doi:10.1016/j.epsr.2026.113273</a> · CC BY</span></figcaption>
+</figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="section-head"><div><span class="overline">Verified results</span><h2>Selected quantitative results</h2>
+    <p>Values are taken directly from the figures and tables of the cited articles; they are not recomputed or rescaled. Each chart has a data table and a link to the source. The two studies use different scenarios and should not be compared with each other.</p></div></div>
+    <div class="grid c2">
+      <div class="chart-card">
+  <h3 id="c-energy-t">Energy savings: HHO vs PSO</h3>
+  <p class="sub">24-hour energy savings with optimised VSC setpoints, relative to operation without the controller.</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-energy-t">
+    <script type="application/json">{"unit": "kWh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [196.3, 115.4, 120.9]}, {"name": "PSO", "slot": 2, "values": [169.2, 88.2, 93.7]}], "decimals": 1}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">196.3</td><td class="num">169.2</td></tr><tr><td>Scenario-3</td><td class="num">115.4</td><td class="num">88.2</td></tr><tr><td>Scenario-4</td><td class="num">120.9</td><td class="num">93.7</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 11 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+</div>
+      <div class="chart-card">
+  <h3 id="c-reactive-t">Reactive energy reduction: HHO vs PSO</h3>
+  <p class="sub">24-hour reduction of reactive energy drawn from the main grid, for the same scenarios.</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>HHO</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of reactive energy reduction in kvarh for HHO and PSO across load scenarios 2 to 4" aria-describedby="c-reactive-t">
+    <script type="application/json">{"unit": "kvarh", "categories": ["Scenario-2", "Scenario-3", "Scenario-4"], "series": [{"name": "HHO", "slot": 1, "values": [4221, 2733, 1651]}, {"name": "PSO", "slot": 2, "values": [3022, 1533, 451]}], "decimals": 0}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">HHO (kvarh)</th><th class="num">PSO (kvarh)</th></tr></thead><tbody><tr><td>Scenario-2</td><td class="num">4,221</td><td class="num">3,022</td></tr><tr><td>Scenario-3</td><td class="num">2,733</td><td class="num">1,533</td></tr><tr><td>Scenario-4</td><td class="num">1,651</td><td class="num">451</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Fig. 11 · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+</div>
+      <div class="chart-card">
+  <h3 id="c-ofo-t">Energy savings: model-free OFO vs PSO</h3>
+  <p class="sub">Imported-energy reduction relative to the base case, under equal per-step iteration budgets (PSO 2×15).</p>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>OFO (model-free)</span><span><i style="background:var(--series-2)"></i>PSO</span></div>
+  <div class="chart" data-chart data-label="Grouped column chart of energy savings in kWh for OFO and PSO across cases 0 to 2" aria-describedby="c-ofo-t">
+    <script type="application/json">{"unit": "kWh", "categories": ["Case-0", "Case-1", "Case-2"], "series": [{"name": "OFO (model-free)", "slot": 1, "values": [125.5, 161.2, 121.0]}, {"name": "PSO", "slot": 2, "values": [105.4, 74.7, 73.7]}], "decimals": 1}</script>
+    <noscript><p class="sub">Interactive chart requires JavaScript — see the data table below.</p></noscript>
+  </div>
+  <details><summary>Data table</summary>
+    <div class="table-wrap"><table class="data"><thead><tr><th>Case</th><th class="num">OFO (model-free) (kWh)</th><th class="num">PSO (kWh)</th></tr></thead><tbody><tr><td>Case-0</td><td class="num">125.5</td><td class="num">105.4</td></tr><tr><td>Case-1</td><td class="num">161.2</td><td class="num">74.7</td></tr><tr><td>Case-2</td><td class="num">121.0</td><td class="num">73.7</td></tr></tbody></table></div>
+  </details>
+  <p class="note">Data: Kamoona et al., Results in Engineering 2026, Fig. 7 · <a href="https://doi.org/10.1016/j.rineng.2026.113217" target="_blank" rel="noopener noreferrer">doi:10.1016/j.rineng.2026.113217</a></p>
+</div>
+      <div class="chart-card">
+  <h3>Constraint violations without and with optimised setpoints</h3>
+  <p class="sub">Largest voltage and current-limit violations observed in the hybrid AC/DC CIGRE LV network over 24 h.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Controller</th><th>Load scenario</th><th class="num">Max V violation (V)</th><th class="num">Max I violation (A)</th></tr></thead>
+    <tbody>
+      <tr><td>None</td><td>Scenario-1</td><td class="num">1.34</td><td class="num">0</td></tr>
+      <tr><td>None</td><td>Scenario-2</td><td class="num">11.69</td><td class="num">80.7</td></tr>
+      <tr><td>None</td><td>Scenario-3</td><td class="num">0</td><td class="num">94.9</td></tr>
+      <tr><td>None</td><td>Scenario-4</td><td class="num">19.18</td><td class="num">341.3</td></tr>
+      <tr><td>HHO</td><td>Scenarios 1–4</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>PSO</td><td>Scenarios 1, 3, 4</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>PSO</td><td>Scenario-2</td><td class="num">0</td><td class="num">0.2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Data: Kamoona &amp; Mauricio, IEEE Access 2026, Table “Voltage and Current Violations Across Load Scenarios” · <a href="https://doi.org/10.1109/ACCESS.2026.3707637" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2026.3707637</a></p>
+</div>
+    </div>
+    <div class="note-box" style="margin-top:22px"><b>Reading these results.</b> In the IEEE Access study, HHO and PSO compute fixed VSC setpoints offline with a digital twin (Load Scenario-4) and apply them to all scenarios. In the Results in Engineering study, OFO updates setpoints online from measurements; PSO is given the same per-step iteration budget (swarm of 2 × 15 iterations). A fully tuned PSO (15 × 50) reached near-identical savings to OFO in Case-2 but requires a network model.</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="grid c2">
+      <a class="card" href="publications.html"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-book"></use></svg></div><h3>Publications</h3><p>All journal articles, conference papers and book chapters, with DOIs.</p><span class="more">Browse publications <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+      <a class="card" href="software.html"><div class="card-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-code"></use></svg></div><h3>Code &amp; data</h3><p>The simulation models and datasets behind these figures and results.</p><span class="more">Software &amp; data <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-arrow"></use></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Mustafa A. Kamoona</h4>
+        <p>Electrical engineer and Ph.D. researcher in Electrical Power Systems at Universidad de Sevilla, working on hybrid AC/DC distribution networks, power electronics and intelligent control.</p>
+        <div class="footer-icons"><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-orcid"></use></svg></a><a href="https://github.com/MustafaKamoona" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-github"></use></svg></a><a href="https://www.scopus.com/authid/detail.uri?authorId=58074007400" target="_blank" rel="noopener noreferrer" aria-label="Scopus"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-scopus"></use></svg></a><a href="https://ieeexplore.ieee.org/author/559897141330748" target="_blank" rel="noopener noreferrer" aria-label="IEEE Xplore"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-ieee"></use></svg></a><a href="https://openalex.org/A5130604963" target="_blank" rel="noopener noreferrer" aria-label="OpenAlex"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-network"></use></svg></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="software.html">Software &amp; Data</a></li>
+          <li><a href="insights.html">Engineering Insights</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Profile</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Professional Experience</a></li>
+          <li><a href="service.html">Academic Service</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> Mustafa A. Kamoona. Research figures are reproduced from the author&rsquo;s open-access articles under their stated licences.</span>
+      <span><a href="https://orcid.org/0000-0002-2873-6218" target="_blank" rel="noopener noreferrer">ORCID 0000-0002-2873-6218</a></span>
+    </div>
+  </div>
+</footer>
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button class="icon-btn" type="button" aria-label="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons/icons.svg#i-close"></use></svg></button>
+  <img src="data:," alt="">
+  <p></p>
+</dialog>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>
