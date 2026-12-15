@@ -158,3 +158,41 @@
     }
   }
 })();
+
+/* Public site-wide visitor total. No analytics events or visitor identifiers. */
+(function () {
+  "use strict";
+  if (window.location.hostname !== "mustafakamoona.github.io") return;
+  var count = document.getElementById("site-visitor-count");
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+
+  var flag = "site-visitor-counted-v1";
+  var suffix = "/mustafakamoona.github.io/public-visitors-8e6c71";
+  var api = "https://abacus.jasoncameron.dev/";
+  var options = { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" };
+
+  async function update() {
+    var counted = true; // If storage is blocked, show the total without adding repeated hits.
+    try { counted = localStorage.getItem(flag) === "1"; } catch (_) {}
+    if (counted && !count) return;
+    var response = await fetch(api + (counted ? "get" : "hit") + suffix, options);
+    var value;
+    if (counted && response.status === 404) {
+      value = 0;
+    } else {
+      if (!response.ok) return;
+      value = (await response.json()).value;
+      if (!Number.isSafeInteger(value) || value < 0) return;
+      if (!counted) {
+        try { localStorage.setItem(flag, "1"); } catch (_) {}
+      }
+    }
+    if (count) count.textContent = new Intl.NumberFormat("en").format(value);
+  }
+
+  // Serialize two simultaneously opened tabs when the browser supports Web Locks.
+  var request = navigator.locks && typeof navigator.locks.request === "function"
+    ? navigator.locks.request(flag, update)
+    : update();
+  request.catch(function () {}); // The rest of the site does not depend on the counter.
+})();
