@@ -1,8 +1,8 @@
 {
   "orcid": "0000-0002-2873-6218",
-  "retrieved": "2026-11-30",
-  "records": 49,
-  "lowerBound": 41,
+  "retrieved": "2026-12-15",
+  "records": 51,
+  "lowerBound": 43,
   "journals": 12,
   "yearRange": [
     2023,
@@ -26,18 +26,18 @@
     },
     {
       "year": 2026,
-      "records": 38,
-      "lowerBound": 33
+      "records": 40,
+      "lowerBound": 35
     }
   ],
   "roles": {
-    "reviewer": 49
+    "reviewer": 51
   },
   "types": {
-    "review": 49
+    "review": 51
   },
   "sources": {
-    "publisher": 34,
+    "publisher": 36,
     "webOfScience": 15
   },
   "byJournal": [
@@ -51,21 +51,21 @@
       ]
     },
     {
+      "journal": "Electric Power Systems Research",
+      "organisation": "Elsevier, Inc.",
+      "records": 8,
+      "lowerBound": 7,
+      "years": [
+        2026
+      ]
+    },
+    {
       "journal": "Soft Computing",
       "organisation": "Springer Nature",
       "records": 7,
       "lowerBound": 4,
       "years": [
         2024
-      ]
-    },
-    {
-      "journal": "Electric Power Systems Research",
-      "organisation": "Elsevier, Inc.",
-      "records": 6,
-      "lowerBound": 5,
-      "years": [
-        2026
       ]
     },
     {

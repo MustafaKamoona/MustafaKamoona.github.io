@@ -1,9 +1,31 @@
 {
   "orcid": "0000-0002-2873-6218",
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-15",
   "_note": "Curated publication database. Records here are shown on publications.html. Run scripts/orcid_sync.py to compare with the public ORCID record.",
   "excluded": [],
   "publications": [
+    {
+      "key": "jii2027cri",
+      "type": "journal",
+      "year": 2027,
+      "title": "Measurement-driven control readiness for risk-aware integration of intelligent controllers in industrial cyber–physical systems",
+      "authors": [
+        "Mustafa A. Kamoona",
+        "Juan Manuel Mauricio"
+      ],
+      "venue": "<i>Journal of Industrial Information Integration</i>, vol. 55, art. no. 101243, 2027",
+      "publisher": "Elsevier",
+      "doi": "10.1016/j.jii.2026.101243",
+      "oa": "Open access · CC BY 4.0",
+      "links": [
+        {
+          "label": "Code",
+          "url": "https://github.com/MustafaKamoona/Code-Data_CRI-EC_and_DC-",
+          "icon": "github"
+        }
+      ],
+      "source": "curated"
+    },
     {
       "key": "rie2026",
       "type": "journal",
